@@ -1,0 +1,12 @@
+# Ruwe boekbestanden (PDF/EPUB) niet in Git opslaan; alleen Markdown-notities
+03-boeken/_bronnen/
+*.pdf
+*.epub
+*.mobi
+
+# OS & editor bestanden
+.DS_Store
+Thumbs.db
+.obsidian/workspace*.json
+__pycache__/
+*.pyc
