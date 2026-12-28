@@ -16,6 +16,7 @@ learn/
 ├── AGENTS.md                          # Strikte gedragsregels voor elke AI-mentor
 ├── GEMINI.md                          # Directe context-instructies voor Gemini
 ├── 00-systeem/
+│   ├── curriculum.md                  # Gestructureerde cursus (Modules 0–13 met Gates)
 │   ├── analyse-drie-mentoren.md       # Vergelijking & synthese van Gemini, Claude en Grok
 │   ├── leermethode.md                 # Popper/Deutsch, Musk, Naval & mastery-niveaus
 │   └── templates/                     # Vaste formats voor boeken, concepten en simulaties
