@@ -707,17 +707,17 @@
         // Draw SVG
         const svg = document.getElementById("s1-svg");
         const cx = 140;
-        const topY = 26;
+        const topY = 36;
         const beamY = 160;
-        const halfSpan = Math.min(115, Math.max(16, (beamY - topY) * Math.tan(rad)));
-        const strokeColor = angle > 120 ? "#b42318" : "#b84a1a";
+        const halfSpan = Math.min(112, Math.max(18, (beamY - topY) * Math.tan(rad)));
+        const strokeColor = angle > 120 ? "#e04f44" : "#d9632b";
         svg.innerHTML = `
+          <text x="${cx}" y="18" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-weight="600" font-size="12">α = ${angle}°</text>
           <circle cx="${cx}" cy="${topY}" r="5" fill="currentColor" />
           <line x1="${cx}" y1="${topY}" x2="${cx - halfSpan}" y2="${beamY}" stroke="${strokeColor}" stroke-width="3" />
           <line x1="${cx}" y1="${topY}" x2="${cx + halfSpan}" y2="${beamY}" stroke="${strokeColor}" stroke-width="3" />
-          <rect x="${cx - halfSpan - 12}" y="${beamY}" width="${halfSpan * 2 + 24}" height="22" rx="3" fill="currentColor" opacity="0.85" />
-          <text x="${cx}" y="${beamY + 15}" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono" font-size="11">${mass} kg</text>
-          <text x="${cx}" y="${topY + 26}" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono" font-size="12">α = ${angle}°</text>
+          <rect x="${cx - halfSpan - 14}" y="${beamY}" width="${halfSpan * 2 + 28}" height="26" rx="4" fill="#262930" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+          <text x="${cx}" y="${beamY + 17}" text-anchor="middle" fill="#f6f4ef" font-family="JetBrains Mono" font-weight="600" font-size="11">${mass} kg</text>
         `;
       };
       mEl.addEventListener("input", update);
