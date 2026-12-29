@@ -96,6 +96,7 @@
     setText("badge-stam", `${stamScore}/32`);
     setText("badge-errors", `${state.errors.length}`);
     setText("badge-books", `${state.books.length}`);
+    setText("badge-glossary", `${(DATA.glossary || []).length}`);
     setText("sidebar-progress-text", `${pct}%`);
 
     const bar = document.getElementById("sidebar-progress-bar");
@@ -136,6 +137,10 @@
       case "labs":
         container.innerHTML = renderLabsView();
         bindLabsEvents();
+        break;
+      case "glossary":
+        container.innerHTML = renderGlossaryView();
+        bindGlossaryEvents();
         break;
       case "domains":
         container.innerHTML = renderDomainsView();
@@ -225,6 +230,7 @@
     const conjecture = state.conjectures[m.id] || "";
     const idx = DATA.curriculum.findIndex((x) => x.id === moduleId);
     const nextMod = DATA.curriculum[idx + 1];
+    const relTerms = (DATA.glossary || []).filter((g) => m.stam.includes(g.stam));
 
     return `
       <div class="back-bar">
@@ -240,6 +246,26 @@
         <h1 class="page-title">${escapeHtml(m.title)}</h1>
         <p class="page-lead">${escapeHtml(m.summary)}</p>
       </header>
+
+      ${relTerms.length ? `
+        <details class="surface" style="margin-bottom:1rem;">
+          <summary style="cursor:pointer; font-family:var(--font-display); font-weight:600; font-size:0.98rem;">
+            Begrippen voor deze module vanaf nul (${relTerms.length} termen — klik als een woord nieuw is)
+          </summary>
+          <div style="margin-top:0.9rem; display:flex; flex-direction:column; gap:0.85rem;">
+            ${relTerms.map((g) => `
+              <div style="padding-top:0.75rem; border-top:1px solid var(--border-hairline);">
+                <div class="tag-row" style="margin-bottom:0.25rem;">
+                  <strong>${escapeHtml(g.term)}</strong>
+                  <span class="stam-chip">${escapeHtml(g.stam)}</span>
+                </div>
+                <p style="margin:0 0 0.25rem; font-size:0.9rem; color:var(--ink-primary);">${escapeHtml(g.plain)}</p>
+                <p style="margin:0; font-size:0.85rem; color:var(--ink-muted);"><em>Voorbeeld:</em> ${escapeHtml(g.example)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+      ` : ""}
 
       <section class="surface">
         <h2 style="font-size:1.05rem; margin-bottom:0.65rem;">Stap 1 — Jouw Hypothese (Conjecture)</h2>
@@ -1246,6 +1272,85 @@
         showToast("Voortgang gereset.");
       }
     });
+  }
+
+  /* ========================================================================
+     8. BEGRIPPENLIJST (0 -> 1, GEEN JARGON)
+     ======================================================================== */
+  function renderGlossaryView() {
+    const q = (state._glossaryQuery || "").toLowerCase().trim();
+    const filterStam = state._glossaryStam || "ALL";
+    const items = (DATA.glossary || []).filter((g) => {
+      const matchStam = filterStam === "ALL" || g.stam === filterStam;
+      const matchQ = !q ||
+        g.term.toLowerCase().includes(q) ||
+        g.plain.toLowerCase().includes(q) ||
+        g.example.toLowerCase().includes(q);
+      return matchStam && matchQ;
+    });
+
+    return `
+      <header class="page-header">
+        <div class="page-kicker">Vanaf nul · Geen voorkennis vereist</div>
+        <h1 class="page-title">Begrippenlijst (Jargon → First Principles)</h1>
+        <p class="page-lead">
+          Elk technisch woord uitgelegd in gewone taal met een tastbaar voorbeeld uit de praktijk.
+          Je ziet de relevante termen ook direct bovenaan elke cursusmodule.
+        </p>
+      </header>
+
+      <div class="surface" style="margin-bottom:1.25rem;">
+        <div class="form-grid" style="margin-bottom:0;">
+          <div>
+            <label class="field-label" for="glossary-search">Zoek een begrip</label>
+            <input id="glossary-search" class="input" type="search" placeholder="bijv. vloeigrens, stijfheid, knik, dauwpunt..." value="${escapeHtml(state._glossaryQuery || "")}" />
+          </div>
+          <div>
+            <label class="field-label" for="glossary-stam-filter">Filter op Stam</label>
+            <select id="glossary-stam-filter" class="select">
+              <option value="ALL" ${filterStam === "ALL" ? "selected" : ""}>Alle principes (S1–S8)</option>
+              ${DATA.stam.map((s) => `<option value="${s.id}" ${filterStam === s.id ? "selected" : ""}>${s.id} — ${escapeHtml(s.title)}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-list">
+        ${items.length ? items.map((g) => `
+          <article class="surface">
+            <div class="tag-row" style="margin-bottom:0.4rem;">
+              <h2 style="font-size:1.05rem;">${escapeHtml(g.term)}</h2>
+              <span class="stam-chip">${escapeHtml(g.stam)}</span>
+            </div>
+            <p style="margin:0 0 0.45rem; color:var(--ink-primary);">${escapeHtml(g.plain)}</p>
+            <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);"><strong>Tastbaar voorbeeld:</strong> ${escapeHtml(g.example)}</p>
+          </article>
+        `).join("") : `<div class="surface"><p style="margin:0;">Geen begrippen gevonden voor deze zoekopdracht.</p></div>`}
+      </div>
+    `;
+  }
+
+  function bindGlossaryEvents() {
+    const search = document.getElementById("glossary-search");
+    if (search) {
+      search.addEventListener("input", () => {
+        state._glossaryQuery = search.value;
+        const pos = search.selectionStart;
+        render();
+        const el = document.getElementById("glossary-search");
+        if (el) {
+          el.focus();
+          el.setSelectionRange(pos, pos);
+        }
+      });
+    }
+    const sel = document.getElementById("glossary-stam-filter");
+    if (sel) {
+      sel.addEventListener("change", () => {
+        state._glossaryStam = sel.value;
+        render();
+      });
+    }
   }
 
   /* ========================================================================

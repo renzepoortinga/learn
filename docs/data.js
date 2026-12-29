@@ -375,5 +375,153 @@ window.LEARN_DATA = {
       core: "Warmte-, vocht-, lucht- en geluidstransport in gebouwconstructies.",
       critique: "Let op vereenvoudigde stationaire modellen (zoals Glaser); dynamisch vochtgedrag vereist soms WUFI."
     }
+  ],
+
+  glossary: [
+    {
+      term: "Kracht (F) & Newton (N)",
+      stam: "S1",
+      plain: "Een duw of trek op een voorwerp. 1 kilogram op aarde trekt door de zwaartekracht met ongeveer 10 Newton (precies 9,81 N) omlaag.",
+      example: "Een stalen balk van 1000 kg trekt met ca. 10.000 N (10 kN) naar beneden."
+    },
+    {
+      term: "Moment (M) / Hefboomwerking",
+      stam: "S1",
+      plain: "Een draaikracht: kracht maal de loodrechte afstand tot het draaipunt (M = F × arm). Hoe langer de arm, hoe groter het draaieffect.",
+      example: "Een vastgeroeste bout krijg je met een korte sleutel niet los, maar met een lange pijp erop wel — zelfde spierkracht, grotere arm."
+    },
+    {
+      term: "Vrijlichaamsschema (VLS)",
+      stam: "S1",
+      plain: "Een simpele schets waarin je één onderdeel helemaal 'losknipt' uit zijn omgeving en alle krachten die erop duwen of trekken als pijlen tekent.",
+      example: "Bij een hangende balk teken je de balk alleen, met één pijl omlaag (gewicht) en twee schuine pijlen omhoog (de hijskettingen)."
+    },
+    {
+      term: "Zwaartepunt (G)",
+      stam: "S1",
+      plain: "Het denkbeeldige balanspunt waarin je al het gewicht van een voorwerp kunt samenballen. Een hangend voorwerp draait altijd totdat G recht onder de haak hangt.",
+      example: "Een hamer balanceert niet in het midden van de steel, maar vlak bij de zware stalen kop."
+    },
+    {
+      term: "WLL (Working Load Limit)",
+      stam: "S1",
+      plain: "De maximale veilige werkbelasting die een hijsketting, strop of sluiting volgens de fabrikant mag dragen (met ingebouwde veiligheidsfactor).",
+      example: "Een ketting met WLL 2000 kg mag nooit met 2500 kg belast worden — ook niet als de last zelf maar 1500 kg weegt maar de hijshoek te vlak is."
+    },
+    {
+      term: "Stijfheid vs. Sterkte",
+      stam: "S2",
+      plain: "Stijfheid is hoeveel kracht het kost om iets een stukje om te buigen terwijl het nog terugveert. Sterkte is hoeveel kracht het aankan voordat het blijvend verbuigt of breekt.",
+      example: "Glas is heel stijf (buigt nauwelijks), maar niet taai/sterk onder schok. Een elastiek is slap (lage stijfheid), maar rekt ver uit voordat het knapt."
+    },
+    {
+      term: "Vloeigrens (Re) — bijv. S235 vs. S355",
+      stam: "S2",
+      plain: "De spanning (in MPa = N/mm²) waarbij staal stopt met terugveren en BLIJVEND krom blijft staan ('vloeien'). S235 vloeit bij 235 MPa; S355 pas bij 355 MPa.",
+      example: "Buig een paperclip een klein beetje → hij veert terug (onder vloeigrens). Buig hem verder → hij blijft krom (voorbij vloeigrens)."
+    },
+    {
+      term: "Elasticiteitsmodulus (E-modulus)",
+      stam: "S2",
+      plain: "De intrinsieke materiaalstijfheid: hoe stug het materiaal zelf aanvoelt zolang het elastisch terugveert. Voor vrijwel alle staalsoorten (S235, S355, S460) is E vrijwel gelijk (~210 GPa).",
+      example: "Daarom buigt een S355-balk precies even ver door als een S235-balk van dezelfde vorm. Aluminium heeft E ≈ 70 GPa en buigt dus 3× zo ver door als staal."
+    },
+    {
+      term: "Oppervlaktetraagheidsmoment (I)",
+      stam: "S2",
+      plain: "De vormstijfheid van een profiel: hoe slim het materiaal ver weg van het midden is geplaatst. De hoogte van een balk telt tot de DERDE macht mee (h³).",
+      example: "Leg een plastic liniaal plat → je buigt hem met één vinger. Zet dezelfde liniaal op zijn kant → je krijgt hem amper bewogen. Zelfde materiaal, enorme I."
+    },
+    {
+      term: "Knik (Euler-knik)",
+      stam: "S2",
+      plain: "Het plotseling zijdelings uitbuigen van een slanke staaf of kolom waarop gedrukt wordt — lang voordat het materiaal echt geplet wordt.",
+      example: "Duw op de uiteinden van een rechtopstaande plastic liniaal of rietje: hij knakt ineens opzij."
+    },
+    {
+      term: "Cashflow vs. Winst",
+      stam: "S3",
+      plain: "Winst is een rekensom op papier (verkoopfacturen minus kosten). Cashflow is het echte geld dat op een bepaald moment je bankrekening op en af stroomt.",
+      example: "Je verkoopt een machine voor € 100.000 (winst op papier € 20.000), maar je moet € 60.000 staal nu betalen en je klant betaalt pas over 90 dagen → je rekening staat leeg."
+    },
+    {
+      term: "Werkkapitaal",
+      stam: "S3",
+      plain: "Het geld dat tijdelijk 'vastzit' in voorraad, onderhanden werk (half-affe machines) en nog niet betaalde klantfacturen.",
+      example: "Hoe harder een maakbedrijf groeit met lange betaaltermijnen, hoe meer werkkapitaal het nodig heeft om rekeningen te blijven betalen."
+    },
+    {
+      term: "Idiot Index",
+      stam: "S3",
+      plain: "De verhouding tussen de eindprijs van een product en de kale prijs van de ruwe grondstoffen erin (Eindprijs / Grondstofprijs).",
+      example: "Een frame van 100 kg staal (€ 120 grondstof) dat € 2.400 kost heeft een Idiot Index van 20. Dat wijst aan waar je moet onderzoeken of het proces onnodig duur is."
+    },
+    {
+      term: "Bottleneck (Theory of Constraints)",
+      stam: "S3",
+      plain: "De ene schakel in je fabriek of werf met de laagste capaciteit die het tempo van de hele keten bepaalt.",
+      example: "Als je lasafdeling maar 5 frames per week aankan, levert een snellere zaagmachine van 50 frames per week nul extra omzet op — alleen een grotere stapel staal."
+    },
+    {
+      term: "Thermische uitzetting (ΔL) & Stuiken",
+      stam: "S4",
+      plain: "Warm staal wil groter worden (ΔL = α · L0 · ΔT). Als koud omliggend staal dat blokkeert, wordt het zachte hete staal in elkaar gedrukt (stuiken). Bij afkoelen krimpt die plek dan KORT.",
+      example: "Daarom trekt een balk altijd HOL aan de kant waar je gelast of roodheet gestookt hebt."
+    },
+    {
+      term: "Warmtegeleiding (λ) & R-waarde / U-waarde",
+      stam: "S4",
+      plain: "λ (lambda) geeft aan hoe makkelijk warmte door een materiaal stroomt (staal ≈ 50, isolatiewol ≈ 0,035). R = d/λ is de isolatieweerstand (hoger = beter); U ≈ 1/R is het warmteverlies (lager = beter).",
+      example: "Een stalen lepel in hete thee wordt direct heet (hoge λ); een houten lepel blijft koel (lage λ)."
+    },
+    {
+      term: "HAZ (Warmtebeïnvloede Zone)",
+      stam: "S5",
+      plain: "De strook staal vlak naast een las of snijkant die niet is gesmolten, maar wél zo heet werd dat de kristalstructuur van het staal veranderde.",
+      example: "Scheuren ontstaan vaak niet midden in de las, maar precies in deze HAZ-strook ernaast."
+    },
+    {
+      term: "Martensiet & Koolstofequivalent (Ceq)",
+      stam: "S5",
+      plain: "Als koolstofrijk/sterk staal (hoog Ceq) na het lassen te snel afkoelt, vormt zich martensiet: een keiharde maar glas-brosse kristalstructuur die makkelijk scheurt.",
+      example: "Daarom moet je dik S460-staal voorverwarmen voor het lassen: zo koelt het trager af en blijft het taai."
+    },
+    {
+      term: "Vermoeiing (S-N curve)",
+      stam: "S5",
+      plain: "Het langzaam groeien van een microscheur tot plotselinge breuk door duizenden of miljoenen kleine herhaalde belastingen — ver onder de normale vloeigrens.",
+      example: "Een paperclip één keer buigen breekt hem niet; tien keer heen en weer buigen breekt hem moeiteloos."
+    },
+    {
+      term: "Galvanische corrosie",
+      stam: "S5",
+      plain: "Versnelde roest/invreting wanneer twee verschillende metalen (bijv. aluminium en RVS) elkaar raken in water/zeewater: ze vormen samen een kleine batterij waarbij het minst edele metaal wegvreet.",
+      example: "Daarom zitten er zink- of aluminiumblokjes (anodes) onder een stalen schip: die offeren zich op zodat de romp heel blijft."
+    },
+    {
+      term: "Tolerantieketen (Stack-up) & Datum",
+      stam: "S6",
+      plain: "Kleine toegestane maatafwijkingen van losse delen kunnen bij elkaar optellen zodat het geheel niet meer past. Een datum is het ene vaste referentievlak vanaf waar je alles meet.",
+      example: "5 tegels die elk 1 mm te groot zijn, komen samen 5 mm te breed uit voor het kozijn."
+    },
+    {
+      term: "Chatter & Eigenfrequentie (f0)",
+      stam: "S7",
+      plain: "Elk voorwerp heeft een natuurlijke trillingsfrequentie (f0). Als de tikken van een draaiende frees precies op dat ritme vallen, gaat het geheel heftig meezingen en gillen (chatter).",
+      example: "Zoals een schommel die steeds hoger gaat als je op precies het juiste moment een klein duwtje geeft."
+    },
+    {
+      term: "Wet van Archimedes & Metacenterhoogte (GM)",
+      stam: "S8",
+      plain: "Een schip blijft drijven omdat de opwaartse kracht gelijk is aan het gewicht van het verplaatste water. GM is de maat voor hoe sterk een schip zichzelf weer rechtop drukt als het scheef gaat.",
+      example: "Zet je zware lading hoog op het dek, dan wordt GM kleiner en voelt het schip 'rank' (wiebelig) aan — net als een topzware kano."
+    },
+    {
+      term: "Dauwpunt & Dampdiffusie (Sd-waarde)",
+      stam: "S8",
+      plain: "Warme lucht kan veel meer onzichtbare waterdamp vasthouden dan koude lucht. Koelt vochtige lucht af tot het dauwpunt, dan wordt damp weer vloeibaar water (condens). Sd geeft aan hoe dampdicht een folie is.",
+      example: "Een koud blikje cola uit de koelkast wordt buiten nat: de warme kamerlucht koelt tegen het blikje af tot onder het dauwpunt."
+    }
   ]
 };
+
