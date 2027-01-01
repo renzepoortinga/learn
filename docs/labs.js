@@ -50,6 +50,8 @@ window.HAL_LABS = (function () {
     stopActiveLab();
     if (!container) return;
     const builders = {
+      hallMap: mountHallMap,
+      steelWeight: mountSteelWeight,
       lever: mountLever,
       crane: mountCrane,
       beam: mountBeam,
@@ -63,6 +65,232 @@ window.HAL_LABS = (function () {
     };
     const fn = builders[labId];
     if (fn) fn(container);
+  }
+
+  /* ------------------------------------------------------------------------
+     N0 — INTERACTIEVE HAL-PLATTEGROND (WAARDE & GEVAREN)
+     ------------------------------------------------------------------------ */
+  function mountHallMap(el) {
+    const zones = [
+      { id: "in", name: "1. Staalopslag", cost: "−€ 1,20 / kg (cash uit!)", role: "Inkoop & Vakman", danger: "Omvallende staalpakketten en scherpe plaatranden (plet- en snijgevaar).", desc: "Ruw grijs staal komt binnen. Zolang het hier ligt, kost het alleen geld en vloerruimte." },
+      { id: "cut", name: "2. Zagen & Snijden", cost: "Toegevoegde waarde start", role: "Vakman", danger: "Draaiende zaagbladen, rondvliegende vonken en knelgevaar.", desc: "Balken en platen worden op de millimeter nauwkeurig op maat gemaakt. Fouten hier verpesten de rest van de hal." },
+      { id: "weld", name: "3. Lassen & Samenstellen", cost: "Meestal de BOTTLENECK!", role: "Vakman & Productieleider", danger: "UV-lasogen, giftige lasrook, brandgevaar en gloeiend heet staal.", desc: "Hier worden losse delen een echt product. Warmte trekt staal krom (Niveau 5) als je de volgorde niet snapt." },
+      { id: "crane", name: "4. Bovenloopkraan", cost: "Verbindt de hele hal", role: "Vakman (Hijsbevoegd)", danger: "DODELIJK: NOOIT onder een hangende last lopen! Let op hijshoek (Niveau 2).", desc: "Verplaatst tonnen staal door de lucht. Eén geknapte ketting of vallende last legt je hele bedrijf stil." },
+      { id: "out", name: "5. Verzending & Factuur", cost: "+€ 4 tot € 12 / kg (CASH IN!)", role: "Ondernemer & Directeur", danger: "Verkeerd geladen vrachtwagen of onbetaalde factuur (cashflow-gevaar).", desc: "Pas als het product goedgekeurd bij de klant staat én de factuur betaald is, heb je echt geld verdiend." }
+    ];
+    let active = zones[0];
+
+    el.innerHTML = `
+      <div class="lab-controls">
+        <div class="lab-toggle-row" id="hm-btns">
+          ${zones.map((z, i) => `<button type="button" class="toggle-chip ${i === 0 ? "active" : ""}" data-zone="${z.id}">${z.name}</button>`).join("")}
+        </div>
+      </div>
+      <div class="lab-canvas-grid single">
+        <div class="canvas-box">
+          <div class="canvas-box-head"><span>Productiehal — Van vrachtwagen tot factuur</span><span class="mono" id="hm-cost">${active.cost}</span></div>
+          <canvas id="hm-anim"></canvas>
+        </div>
+      </div>
+      <div class="lab-readout-bar" id="hm-readout"></div>
+    `;
+
+    const costEl = el.querySelector("#hm-cost");
+    const readout = el.querySelector("#hm-readout");
+    const cAnim = el.querySelector("#hm-anim");
+
+    el.querySelectorAll("[data-zone]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        active = zones.find((z) => z.id === btn.dataset.zone) || zones[0];
+        el.querySelectorAll("[data-zone]").forEach((b) => b.classList.toggle("active", b === btn));
+        draw();
+      });
+    });
+
+    function draw() {
+      const c = themeColors();
+      costEl.textContent = active.cost;
+      readout.innerHTML = `<div><strong>${active.name} (${active.role}):</strong> ${active.desc}<br/><span style="color:${c.red};font-weight:600;">⚠ Gevaar: ${active.danger}</span></div>`;
+
+      const { ctx, w, h } = prepCanvas(cAnim, 185);
+      // Outer hall walls
+      ctx.strokeStyle = c.border; ctx.lineWidth = 2;
+      ctx.strokeRect(12, 16, w - 24, h - 32);
+
+      // Overhead crane rails (top & bottom)
+      ctx.strokeStyle = active.id === "crane" ? c.red : c.amber;
+      ctx.lineWidth = active.id === "crane" ? 4 : 2;
+      ctx.beginPath(); ctx.moveTo(16, 30); ctx.lineTo(w - 16, 30); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(16, h - 30); ctx.lineTo(w - 16, h - 30); ctx.stroke();
+
+      // Crane bridge beam
+      const craneX = w * 0.52;
+      ctx.fillStyle = active.id === "crane" ? c.red : c.amber;
+      ctx.fillRect(craneX - 8, 28, 16, h - 56);
+
+      // 4 floor stations
+      const floorZones = [
+        { id: "in", label: "1. OPSLAG", x: 26, y: 46, bw: (w - 92) * 0.22, bh: h - 92 },
+        { id: "cut", label: "2. ZAGEN", x: 26 + (w - 92) * 0.25, y: 46, bw: (w - 92) * 0.22, bh: h - 92 },
+        { id: "weld", label: "3. LASSEN", x: 26 + (w - 92) * 0.52, y: 46, bw: (w - 92) * 0.24, bh: h - 92 },
+        { id: "out", label: "5. KLANT €", x: 26 + (w - 92) * 0.79, y: 46, bw: (w - 92) * 0.23, bh: h - 92 }
+      ];
+
+      floorZones.forEach((fz) => {
+        const isSel = active.id === fz.id;
+        ctx.fillStyle = isSel ? c.accent : c.surface;
+        ctx.strokeStyle = isSel ? c.accent : c.border;
+        ctx.lineWidth = isSel ? 2.5 : 1.5;
+        ctx.fillRect(fz.x, fz.y, fz.bw, fz.bh);
+        ctx.strokeRect(fz.x, fz.y, fz.bw, fz.bh);
+        ctx.fillStyle = isSel ? "#fff" : c.ink;
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(fz.label, fz.x + fz.bw / 2, fz.y + fz.bh / 2 + 4);
+      });
+
+      // Crane label
+      ctx.fillStyle = active.id === "crane" ? c.red : c.amber;
+      ctx.font = "bold 10px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("4. KRAAN", craneX, 24);
+      ctx.textAlign = "left";
+    }
+    draw();
+  }
+
+  /* ------------------------------------------------------------------------
+     N1 — STALEN PLAAT: AFMETINGEN, VOLUME, GEWICHT & STAALPRIJS (7.850 kg/m³)
+     ------------------------------------------------------------------------ */
+  function mountSteelWeight(el) {
+    el.innerHTML = `
+      <div class="lab-controls">
+        <div class="lab-control">
+          <label><span>Lengte (mm)</span><span class="mono" id="sw-l-val">2.000 mm</span></label>
+          <input id="sw-l" type="range" min="500" max="3000" step="100" value="2000" />
+        </div>
+        <div class="lab-control">
+          <label><span>Breedte (mm)</span><span class="mono" id="sw-b-val">1.000 mm</span></label>
+          <input id="sw-b" type="range" min="300" max="1500" step="100" value="1000" />
+        </div>
+        <div class="lab-control">
+          <label><span>Dikte (mm)</span><span class="mono" id="sw-d-val">10 mm</span></label>
+          <input id="sw-d" type="range" min="2" max="30" step="1" value="10" />
+        </div>
+      </div>
+      <div class="lab-canvas-grid">
+        <div class="canvas-box">
+          <div class="canvas-box-head"><span>Stalen plaat (7.850 kg/m³)</span><span class="mono" id="sw-kg">157,0 kg</span></div>
+          <canvas id="sw-anim"></canvas>
+        </div>
+        <div class="canvas-box">
+          <div class="canvas-box-head"><span>Gewicht vs. Arbo-tilgrens (23 kg)</span><span class="mono" id="sw-eur">€ 188 staal</span></div>
+          <canvas id="sw-graph"></canvas>
+        </div>
+      </div>
+      <div class="lab-readout-bar" id="sw-readout"></div>
+    `;
+
+    const sL = el.querySelector("#sw-l");
+    const sB = el.querySelector("#sw-b");
+    const sD = el.querySelector("#sw-d");
+    const vL = el.querySelector("#sw-l-val");
+    const vB = el.querySelector("#sw-b-val");
+    const vD = el.querySelector("#sw-d-val");
+    const kgEl = el.querySelector("#sw-kg");
+    const eurEl = el.querySelector("#sw-eur");
+    const readout = el.querySelector("#sw-readout");
+    const cAnim = el.querySelector("#sw-anim");
+    const cGraph = el.querySelector("#sw-graph");
+
+    function draw() {
+      const c = themeColors();
+      const L = Number(sL.value);
+      const B = Number(sB.value);
+      const D = Number(sD.value);
+      const area = (L / 1000) * (B / 1000);
+      const vol = area * (D / 1000);
+      const kg = vol * 7850;
+      const eur = kg * 1.2;
+      const handOk = kg <= 23;
+
+      vL.textContent = `${L.toLocaleString("nl-NL")} mm`;
+      vB.textContent = `${B.toLocaleString("nl-NL")} mm`;
+      vD.textContent = `${D} mm`;
+      kgEl.textContent = `${kg.toFixed(1).replace(".", ",")} kg`;
+      kgEl.style.color = handOk ? c.green : c.red;
+      eurEl.textContent = `€ ${Math.round(eur)} ruw staal`;
+
+      readout.innerHTML = `<span>Oppervlakte: <strong>${area.toFixed(2).replace(".", ",")} m²</strong> · Gewicht: <strong style="color:${handOk ? c.green : c.red}">${kg.toFixed(1).replace(".", ",")} kg</strong> (${handOk ? "Met de hand te tillen" : "KRAAN / HEFTRUCK VERPLICHT!"}) · Ruw staal: <strong>€ ${Math.round(eur)}</strong></span>`;
+
+      // Isometric-ish 3D steel plate drawing
+      const { ctx, w, h } = prepCanvas(cAnim, 195);
+      const pw = Math.min(w * 0.62, (L / 3000) * (w * 0.68) + 40);
+      const ph = Math.min(82, (B / 1500) * 78 + 18);
+      const pd = Math.max(4, (D / 30) * 28);
+      const x0 = (w - pw) / 2 - 10;
+      const y0 = (h - ph) / 2 - pd / 2;
+
+      // Top face
+      ctx.fillStyle = "#7b8794";
+      ctx.beginPath();
+      ctx.moveTo(x0, y0 + 18);
+      ctx.lineTo(x0 + 26, y0);
+      ctx.lineTo(x0 + 26 + pw, y0);
+      ctx.lineTo(x0 + pw, y0 + 18);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.stroke();
+
+      // Front thickness face
+      ctx.fillStyle = "#52606d";
+      ctx.fillRect(x0, y0 + 18, pw, pd);
+      ctx.strokeRect(x0, y0 + 18, pw, pd);
+
+      // Right side thickness face
+      ctx.fillStyle = "#3e4c59";
+      ctx.beginPath();
+      ctx.moveTo(x0 + pw, y0 + 18);
+      ctx.lineTo(x0 + 26 + pw, y0);
+      ctx.lineTo(x0 + 26 + pw, y0 + pd);
+      ctx.lineTo(x0 + pw, y0 + 18 + pd);
+      ctx.closePath();
+      ctx.fill(); ctx.stroke();
+
+      // Dimension labels
+      ctx.fillStyle = c.ink; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
+      ctx.fillText(`${L} mm × ${B} mm × ${D} mm`, w / 2, h - 14);
+      ctx.fillStyle = handOk ? c.green : c.red; ctx.font = "bold 13px monospace";
+      ctx.fillText(`${kg.toFixed(1).replace(".", ",")} kg`, w / 2, 24);
+      ctx.textAlign = "left";
+
+      // Weight bar vs 23kg limit
+      const g = prepCanvas(cGraph, 195);
+      const maxK = Math.max(200, kg + 30);
+      const padL = 16, padT = 26, padB = 28;
+      const phG = g.h - padT - padB;
+
+      const yLim = padT + phG - (23 / maxK) * phG;
+      g.ctx.strokeStyle = c.green; g.ctx.setLineDash([4, 3]);
+      g.ctx.beginPath(); g.ctx.moveTo(10, yLim); g.ctx.lineTo(g.w - 10, yLim); g.ctx.stroke();
+      g.ctx.setLineDash([]);
+      g.ctx.fillStyle = c.green; g.ctx.font = "11px monospace";
+      g.ctx.fillText("Max hand 23 kg", 12, yLim - 5);
+
+      const barH = (kg / maxK) * phG;
+      g.ctx.fillStyle = handOk ? c.green : c.accent;
+      g.ctx.fillRect(g.w / 2 - 28, padT + phG - barH, 56, barH);
+      g.ctx.fillStyle = c.ink; g.ctx.font = "bold 12px monospace"; g.ctx.textAlign = "center";
+      g.ctx.fillText(`${Math.round(kg)} kg`, g.w / 2, padT + phG - barH - 6);
+      g.ctx.fillStyle = c.muted; g.ctx.font = "11px sans-serif";
+      g.ctx.fillText("Jouw staalplaat", g.w / 2, g.h - 10);
+      g.ctx.textAlign = "left";
+    }
+
+    sL.addEventListener("input", draw);
+    sB.addEventListener("input", draw);
+    sD.addEventListener("input", draw);
+    draw();
   }
 
   /* ------------------------------------------------------------------------
@@ -285,6 +513,21 @@ window.HAL_LABS = (function () {
       if (!snapped) {
         ctx.beginPath(); ctx.moveTo(cx, hookY); ctx.lineTo(leftX + jit, beamY); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(cx, hookY); ctx.lineTo(rightX - jit, beamY); ctx.stroke();
+
+        // Scaled force arrows at left lug: Green = vertical 500 kg, Orange = horizontal squeezing
+        const vLen = 36;
+        const hLen = Math.min(82, (horiz / 500) * 36);
+        // Vertical green arrow
+        ctx.strokeStyle = c.green; ctx.fillStyle = c.green; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(leftX, beamY); ctx.lineTo(leftX, beamY - vLen); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(leftX - 4, beamY - vLen + 7); ctx.lineTo(leftX + 4, beamY - vLen + 7); ctx.lineTo(leftX, beamY - vLen); ctx.closePath(); ctx.fill();
+        ctx.font = "bold 10px monospace"; ctx.fillText("500 kg ↑", leftX - 48, beamY - vLen + 4);
+
+        // Horizontal orange arrow (inward squeeze!)
+        ctx.strokeStyle = c.accent; ctx.fillStyle = c.accent; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(leftX, beamY - 2); ctx.lineTo(leftX + hLen, beamY - 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(leftX + hLen - 7, beamY - 6); ctx.lineTo(leftX + hLen - 7, beamY + 2); ctx.lineTo(leftX + hLen, beamY - 2); ctx.closePath(); ctx.fill();
+        ctx.fillText(`${Math.round(horiz)} kg →`, leftX + 6, beamY - 10);
       } else {
         ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(cx, hookY); ctx.lineTo(cx - visHalf * 0.45, hookY + actualRise * 0.45); ctx.stroke();

@@ -1,450 +1,743 @@
 /* ==========================================================================
-   DE PRODUCTIEHAL — Vanaf 0 naar Maker, Productieleider, Engineer,
-   Directeur & Ondernemer (Popper & Deutsch · Stam S1–S8)
+   DE PRODUCTIEHAL — 12-Niveaus Opleiding vanaf 0 (N0 t/m N11)
+   Popper & Deutsch · First Principles · Semantic Tree (S1–S8) · 5 Rollen
    ========================================================================== */
 
 window.HAL_DATA = {
   roles: [
-    { id: "maker", num: "1", title: "De Maker", sub: "Werkvloer: handen, ogen & gereedschap", stam: ["S1", "S2", "S4", "S6"] },
-    { id: "leider", num: "2", title: "De Productieleider", sub: "Doorstroming, bottlenecks & tijd", stam: ["S3", "S6", "S7"] },
-    { id: "engineer", num: "3", title: "De Engineer", sub: "Fysica & simpele wiskunde als gereedschap", stam: ["S1", "S2", "S4", "S5", "S7", "S8"] },
-    { id: "directeur", num: "4", title: "De Directeur", sub: "Cashflow, kostprijs & risico", stam: ["S3"] },
-    { id: "ondernemer", num: "5", title: "De Ondernemer", sub: "Systemen, schaal & winstgevend bouwen", stam: ["S1", "S3", "S6", "S8"] }
+    { id: "vakman", num: "1", title: "Vakman", sub: "Meten, zagen, boren, lassen, richten, hijsen" },
+    { id: "engineer", num: "2", title: "Engineer", sub: "Krachten, sterkte, materiaal, tekeningen" },
+    { id: "leider", num: "3", title: "Productieleider", sub: "Planning, doorstroming, kwaliteit, veiligheid" },
+    { id: "ondernemer", num: "4", title: "Ondernemer", sub: "Klanten, kostprijs, offertes, cash, contracten" },
+    { id: "directeur", num: "5", title: "Directeur", sub: "Strategie, investeren, risico, automatisering" }
   ],
 
   chapters: [
     {
-      id: "L0",
-      day: "Dag 1 · 08:00",
-      phase: "Fase 1 — De Werkvloer (Vanaf 0)",
-      role: "De Maker",
-      stam: ["S1"],
+      id: "N0",
+      level: "Niveau 0",
+      phase: "Basis — De Hal",
+      role: "Vakman → Directeur",
+      stam: ["S1", "S3"],
+      dependsOn: "Geen voorkennis (Startpunt van de boom)",
       image: "assets/dag1-hal.jpg",
-      imageCaption: "Dag 1, 08:00 uur. Je staat in de hal zonder voorkennis. Alles begint met kijken, voelen en testen.",
-      title: "Beginnen bij 0: Gewicht, Kracht & de Hefboom",
-      subtitle: "Geen wiskunde nodig. Leer in 5 minuten hoe een koevoet van € 30 je net zo sterk maakt als vijf man.",
-      story: "Je loopt op maandagochtend voor het eerst de productiehal binnen. In de hoek staat een stalen machinevoet van 200 kg die 5 centimeter opzij moet. Met blote handen krijg je er geen beweging in. Een oude monteur geeft je een lange stalen koevoet en een houten blokje. 'Gebruik je verstand, niet je rug,' zegt hij.",
-      labId: "lever",
-      labTitle: "Interactieve Animatie — De Koevoet (Hefboom)",
-      labInstruction: "Sleep het houten steunpunt dichter naar het zware blok van 200 kg. Kijk hoeveel kilo duwkracht jij nog nodig hebt.",
-      conjectureQuestion: "Je wilt een blok van 200 kg optillen met een koevoet van 2 meter. Waar leg je het houten steunpunt neer om zo min mogelijk kracht te hoeven zetten?",
+      imageCaption: "Niveau 0: Je loopt voor het eerst de hal binnen. Wat komt binnen, waar ontstaat waarde en wat kan je doden?",
+      title: "De Hal: Waarde, Geldstroom & Wat Je Kan Doden",
+      subtitle: "Voordat je één gereedschap aanraakt: hoe werkt een staalbedrijf eigenlijk van vrachtwagen tot factuur?",
+      story: "Maandag 08:00 uur. Je stapt een grote staalhal binnen. Links ligt een vrachtwagen vol ruwe grijze stalen balken en platen. Middenin knetteren lasapparaten en glijdt een gele kraan met 2 ton staal over je hoofd. Rechts staat een vrachtwagen klaar met gespoten frames voor een klant. Jij bent 30, weet nog niets van staal, maar moet dit bedrijf ooit tot een succes maken.",
+      conjectureQuestion: "Je hebt één grote hal met 10 man personeel. Welke activiteit in deze hal levert uiteindelijk de EURO'S op waar iedereen van betaald wordt?",
       options: [
-        { id: "a", text: "Precies in het midden van de koevoet, dan is alles netjes in balans.", correct: false },
-        { id: "b", text: "Zo dicht mogelijk bij het zware blok, zodat jouw kant van de stang zo lang mogelijk is.", correct: true },
-        { id: "c", text: "Zo dicht mogelijk bij jouw eigen handen, dan heb je meer controle.", correct: false }
+        { id: "a", text: "Zoveel mogelijk ruw staal op voorraad kopen en de machines 100% van de dag laten draaien.", correct: false },
+        { id: "b", text: "Ruw staal omvormen (snijden, lassen, nabewerken) tot een veilig, passend product dat op tijd bij de klant staat en betaald wordt.", correct: true },
+        { id: "c", text: "Zorgen dat alle vloeren schoon zijn en elke medewerker continu druk bezig lijkt.", correct: false }
       ],
-      explanationPlain: "Hoe langer jouw arm (de afstand van jouw handen tot het steunpunt), hoe minder kracht je nodig hebt. Maar let op de natuurwet: je krijgt niets gratis! Als je 4× minder kracht zet, moet je jouw handen wel 4× zo ver naar beneden duwen. Kracht × Afstand links = Kracht × Afstand rechts. Dat heet een 'moment' (draaikracht).",
+      labId: "hallMap",
+      labTitle: "Interactieve Hal-Plattegrond — Klik op elke zone",
+      labInstruction: "Klik op de 5 zones in de hal om te zien wat er binnenkomt, waar waarde ontstaat, waar geld lekt en wat dodelijk gevaarlijk is.",
+      assumptions: "Vereenvoudigde hal met 5 hoofd-stappen. Echte bedrijven hebben ook inkoop, werkvoorbereiding, keuring en conservering.",
+      handCalc: "Voorbeeld hal-stroom: 1.000 kg ruw staal (€ 1.200) → 12 uur bewerking → € 3.600 verkoopwaarde. Toegevoegde waarde = € 2.400 (daarvan betaal je lonen, huur, machines en winst).",
+      explanationPlain: "Een productiehal is een waardemachine: ruw staal komt links binnen (€ 1,20/kg) en verlaat rechts de hal als bruikbaar product (€ 4–€ 12/kg). Alles wat de vorm niet verbetert (zoeken, wachten, krom werk herstellen, voorraad stapelen) kost alleen geld. En de 3 dingen die je op dag 1 kunnen doden: (1) hangende lasten onder de kraan, (2) vallende/omvallende staalpakketten en (3) draaiende machines of gas/brand.",
       explanationTable: {
-        headers: ["Jouw arm", "Blok-arm", "Jouw duwkracht voor 200 kg", "Hoe ver duw je voor 5 cm lift?"],
+        headers: ["Hal-zone", "Wat gebeurt hier?", "Grootste gevaar (Veiligheid)"],
         rows: [
-          ["1,0 m (midden)", "1,0 m", "200 kg (onmogelijk)", "5 cm"],
-          ["1,5 m", "0,5 m", "67 kg (zwaar)", "15 cm"],
-          ["1,8 m", "0,2 m", "22 kg (makkelijk met één hand!)", "45 cm"]
+          ["1. Staalopslag", "Ruw materiaal komt binnen op vrachtwagen", "Omvallende platen/balken (pletgevaar)"],
+          ["2. Zagen / Snijden", "Staal op maat maken", "Scherpe bramen, rondvliegende vonken, klemming"],
+          ["3. Lassen / Samenstellen", "Delen aan elkaar smelten", "Lasogen (UV), giftige lasrook, brand, heet staal"],
+          ["4. Bovenloopkraan", "Zware delen verplaatsen", "NOOIT onder een hangende last lopen!"]
         ]
       },
-      mathTitle: "De simpele wiskunde (Engineer-pet)",
-      mathBody: "Een kracht met een arm noemen engineers een **Moment (M)**:\n\n`M = Kracht × Arm` (in Newtonmeter, Nm)\n\nIn rust is links gelijk aan rechts (`ΣM = 0`): `F_jij × L_jij = F_blok × L_blok`.\nEzelsbruggetje voor eenheden: **1 kg** op aarde trekt naar beneden met ongeveer **10 Newton** (precies 9,81 N). Dus 200 kg ≈ 2.000 N.",
+      mathTitle: "Basisregel van een maakbedrijf",
+      mathBody: "`Toegevoegde waarde = Verkoopprijs − Inkoop grondstof`\n\nAlleen als je sneller en foutlozer waarde toevoegt dan je vaste kosten (lonen, pand, machines) oplopen, blijft er winst én cash over.",
+      selfDo: {
+        question: "Je ziet een collega onder een stalen balk van 1.500 kg doorlopen die aan de kraan hangt om 'even snel' een rolmaat te pakken. Wat doe je als toekomstig leider?",
+        options: [
+          { id: "a", text: "Niets zeggen, hij werkt hier al 15 jaar en weet wat hij doet.", correct: false },
+          { id: "b", text: "Direct stoppen en aanspreken: onder een hangende last lopen is een absolute rode lijn, zonder uitzondering.", correct: true },
+          { id: "c", text: "Alleen iets zeggen als de balk zwaarder is dan 5.000 kg.", correct: false }
+        ],
+        hint: "Denk aan wat er gebeurt als een kettingschakel of hijsband onzichtbaar beschadigd is — zelfs 200 kg op je hoofd is dodelijk.",
+        answer: "Direct stoppen en aanspreken. Veiligheid is geen mening: als jij als leider één keer wegkijkt, maak je onveilig werken de nieuwe norm in de hele hal."
+      },
+      moneyQuestion: "Waarom is een berg onverkocht ruw staal in je hal geen 'rijkdom', maar een risico voor je bedrijf?",
+      moneyAnswer: "Dat staal heb je al betaald (cash is weg van je bankrekening), het neemt vloerruimte in en levert € 0 op totdat een klant het eindproduct betaalt.",
+      notValidWhen: "Deze simpele 5-stappen lijn geldt NIET voor zuivere handelsbedrijven (die bewerken niets) of softwarebedrijven (geen fysieke voorraad/gevaar).",
+      safetyNote: "Ga in een echte productiehal nooit zonder veiligheidsschoenen (S3), veiligheidsbril en gehoorbescherming de vloer op. Bedien nooit een kraan of machine zonder instructie/certificaat.",
+      realWorldTest: "Loop deze week (of kijk op een bouwplaats/werkplaats) 2 minuten rond en wijs 3 plekken aan waar zwaartekracht iets kan laten vallen.",
+      companyImpact: { cash: 0, reputation: 5 },
       hats: [
-        { hat: "Maker", action: "Verleng je arm (langere sleutel, koevoet) bij zware klussen — maar let op dat de stang zelf niet buigt of wegschiet." },
-        { hat: "Engineer", action: "Elke balk, kraanarm en boutverbinding is stiekem een hefboom. Vraag altijd: waar zit het draaipunt en hoe lang is de arm?" },
-        { hat: "Ondernemer", action: "Hefboomwerking geldt ook voor geld en machines: een slim hulpmiddel van € 300 bespaart elke dag 2 manuren." }
+        { hat: "Vakman", action: "Ken altijd je vluchtweg, blijf uit de valzone van lasten en houd je werkplek vrij van struikelgevaar." },
+        { hat: "Directeur", action: "Loop elke ochtend één rondje door de hal: waar stapelt werk zich op en waar wachten mensen?" }
       ]
     },
     {
-      id: "L1",
-      day: "Dag 1 · 10:30",
-      phase: "Fase 1 — De Werkvloer (Vanaf 0)",
-      role: "De Maker",
-      stam: ["S1"],
-      image: "assets/dag1-hal.jpg",
-      imageCaption: "Een balk van 1.000 kg aan twee kettingen van 1.000 kg elk. Lijkt veilig — tot je de hoek vlakker zet.",
-      title: "De 1.000 kg Balk: Waarom Een Sterke Ketting Toch Knapt",
-      subtitle: "Zonder één formule zie je waarom geometrie dodelijker is dan gewicht.",
-      story: "Twee uur later moet een stalen balk van 1.000 kg de vrachtwagen op. Je haakt hem aan de bovenloopkraan met twee kettingen. Op elke ketting staat: maximaal 1.000 kg. Omdat het dak laag is, kiest een collega korte kettingen waardoor ze heel schuin (vlak) komen te staan. 'Geen probleem,' zegt hij, 'twee kettingen van 1.000 kg kunnen samen 2.000 kg hebben.'",
-      labId: "crane",
-      labTitle: "Interactieve Animatie — De Bovenloopkraan",
-      labInstruction: "Sleep de schuif naar links (vlakkere hoek) en kijk wat er met de ketting en de grafiek gebeurt onder de 30°.",
-      conjectureQuestion: "De balk blijft precies 1.000 kg. Elke ketting tilt nog steeds 500 kg omhoog. Waarom knapt een 1.000 kg-ketting tóch zodra de kettingen vlakker dan 30° staan?",
+      id: "N1",
+      level: "Niveau 1",
+      phase: "Basis — Meten & Gewicht van Staal",
+      role: "Vakman → Ondernemer",
+      stam: ["S1", "S3", "S6"],
+      dependsOn: "Niveau 0 (De Hal)",
+      image: "assets/pet3-engineer.jpg",
+      imageCaption: "Alles in de staalbouw begint met millimeters, volume en gewicht. Wie het gewicht niet weet, kan niet hijsen én geen prijs berekenen.",
+      title: "Meten, Eenheden & Gewicht van Staal (7.850 kg/m³)",
+      subtitle: "Hoe zwaar is een stalen plaat van 2 meter × 1 meter × 10 mm dik — en wat kost hij aan ruw staal?",
+      story: "Een klant stuurt een schets van een stalen voetplaat: 2.000 mm lang, 1.000 mm breed en 10 mm dik. De heftruckchauffeur vraagt: 'Kan ik die met de hand tillen of heb ik de kraan nodig?' En de klant vraagt: 'Wat kost het ruwe staal ongeveer?'",
+      conjectureQuestion: "Schat op gevoel (zonder rekenmachine): hoeveel weegt een stalen plaat van 2 meter lang, 1 meter breed en 1 centimeter (10 mm) dik?",
       options: [
-        { id: "a", text: "Omdat een schuine ketting minder sterk staal heeft dan een rechte ketting.", correct: false },
-        { id: "b", text: "Omdat een vlakke ketting niet alleen omhoog tilt, maar ook keihard zijwaarts trekt tegen de andere ketting in.", correct: true },
-        { id: "c", text: "Omdat het gewicht van de balk verdubbelt zodra hij van de grond komt.", correct: false }
+        { id: "a", text: "Ongeveer 25 kg — til je makkelijk in je eentje op.", correct: false },
+        { id: "b", text: "Ongeveer 157 kg — absoluut NIET met de hand tillen, kraan nodig!", correct: true },
+        { id: "c", text: "Ongeveer 1.500 kg — zo zwaar als een personenauto.", correct: false }
       ],
-      explanationPlain: "Elke ketting moet hoe dan ook 500 kg recht omhoog tillen (anders valt de balk). Maar een ketting kan alleen trekken in de richting waarin hij hangt. Als de ketting bijna horizontaal ligt, gaat bijna al zijn trekkracht verloren aan zijwaarts 'touwtrekken' tegen de andere ketting in (waardoor hij de balk ook nog eens naar binnen knijpt!). Om toch 500 kg omhoog te krijgen, explodeert de totale trekkracht in de ketting.",
+      labId: "steelWeight",
+      labTitle: "Interactieve Staalplaat — Afmetingen, Gewicht & Kostprijs",
+      labInstruction: "Schuif lengte, breedte en dikte (mm). Zie direct het gewicht in kg, of je het met de hand mag tillen (>23 kg = hulpmiddel!) en de ruwe staalprijs.",
+      assumptions: "Standaard constructiestaal heeft een dichtheid van 7.850 kg/m³ (≈ 7,85 kg per liter staal). Ruwe staalprijs indicatief € 1,20/kg (schatting).",
+      handCalc: "Handberekening: 2,0 m × 1,0 m × 0,010 m = 0,020 m³. Gewicht = 0,020 × 7.850 = 157 kg. Staalkosten ≈ 157 kg × € 1,20 = € 188,40.",
+      explanationPlain: "In de techniek meten we altijd in **millimeters (mm)** (1 meter = 1.000 mm), zodat we geen komma's hoeven te gebruiken op tekeningen. Eén kubieke meter massief staal weegt **7.850 kg** (bijna 8 keer zo zwaar als water!). Handig ezelsbruggetje voor op de werkvloer: **1 vierkante meter staalplaat van 1 mm dik weegt ongeveer 8 kg** (precies 7,85 kg). Dus 2 m² × 10 mm dik ≈ 2 × 10 × 7,85 = **157 kg**!",
       explanationTable: {
-        headers: ["Hoek t.o.v. de balk", "Omhoog per ketting", "Zijwaarts knijpen", "Totale kracht in 1 ketting"],
+        headers: ["Plaat-afmeting", "Oppervlakte", "Gewicht (× 7,85 kg/m²/mm)", "Tillen?"],
+        rows: [
+          ["1 m × 1 m × 1 mm", "1 m²", "7,85 kg", "Met de hand (handschoenen!)"],
+          ["1 m × 1 m × 10 mm", "1 m²", "78,5 kg", "Kraan / magneet / heftruck"],
+          ["2 m × 1 m × 10 mm", "2 m²", "157 kg", "Kraan verplicht"],
+          ["2 m × 1 m × 20 mm", "2 m²", "314 kg", "Kraan verplicht"]
+        ]
+      },
+      mathTitle: "De 2 formules die je elke dag gebruikt",
+      mathBody: "1. **Volume** = `Lengte (m) × Breedte (m) × Dikte (m)`\n2. **Gewicht** = `Volume (m³) × 7.850 kg/m³`\n\n**Snelle hal-truc:** `m² × dikte in mm × 8` geeft je binnen 3 seconden uit je hoofd het gewicht in kilo's!",
+      selfDo: {
+        question: "Zelf doen (gebruik de hal-truc: m² × mm × 7,85): hoeveel weegt een stalen plaat van 1 meter × 1 meter en 5 mm dik?",
+        options: [
+          { id: "a", text: "Ongeveer 15 kg", correct: false },
+          { id: "b", text: "Ongeveer 39 kg (1 × 5 × 7,85)", correct: true },
+          { id: "c", text: "Ongeveer 390 kg", correct: false }
+        ],
+        hint: "1 m² van 1 mm dik weegt 7,85 kg. Deze plaat is 5 keer zo dik (5 mm). Hoeveel is 5 × 7,85?",
+        answer: "1 m² × 5 mm × 7,85 = 39,25 kg (≈ 39 kg). Te zwaar om alleen op te tillen (Arbo-richtlijn handmatig tillen is max ~23 kg)!"
+      },
+      moneyQuestion: "Geldvraag (S3): Je offreert 20 van deze platen (157 kg/stuk) maar vergist je één nulletje en rekent met 15,7 kg per stuk. Hoeveel euro verlies je alleen al op de staalinkoop (bij € 1,20/kg)?",
+      moneyAnswer: "Je koopt 20 × 157 = 3.140 kg (€ 3.768) in plaats van 314 kg (€ 377). Eén komma-fout kost je direct **€ 3.391 verlies** vóórdat er één minuut gewerkt is!",
+      notValidWhen: "De factor 7,85 geldt NIET voor aluminium (~2,70 kg/dm³, bijna 3× lichter!), RVS (~8,0) of hout (~0,5–0,8). Altijd materiaal checken!",
+      safetyNote: "Scherpe gesneden staalplaten snijden door huid heen. Draag snijbestendige handschoenen en til boven ~23 kg niet alleen met de hand.",
+      realWorldTest: "Pak thuis een rolmaat, meet de lengte en breedte van je keukentafel in millimeters en reken uit wat hij zou wegen als het blad van 10 mm staal was.",
+      companyImpact: { cash: 1500, reputation: 5 },
+      hats: [
+        { hat: "Vakman", action: "Schat altijd in 3 seconden het gewicht (m² × mm × 8) voordat je iets optilt of aan een hijsmagneet hangt." },
+        { hat: "Ondernemer", action: "Een komma-fout in millimeters vs. meters is de snelste manier om op één offerte duizenden euro's te verliezen." }
+      ]
+    },
+    {
+      id: "N2",
+      level: "Niveau 2",
+      phase: "Krachten, Hefboom & Veilig Hijsen",
+      role: "Vakman → Engineer",
+      stam: ["S1"],
+      dependsOn: "Niveau 1 (Gewicht & Eenheden)",
+      image: "assets/dag1-hal.jpg",
+      imageCaption: "Krachten hebben een grootte én een richting. Een vlakke ketting knapt niet door het gewicht, maar door geometrie.",
+      title: "Krachten, Hefboom & De 1.000 kg Balk aan de Kraan",
+      subtitle: "Waarom een ketting van 1.000 kg toch knapt onder een balk van 1.000 kg zodra je hem vlak hijst.",
+      story: "Je moet een stalen balk van 1.000 kg op de vrachtwagen hijsen met een tweesprong (twee kettingen). Elke ketting mag maximaal 1.000 kg hebben. Omdat het dak laag is, haakt een collega korte kettingen vast zodat ze erg vlak (schuin) staan. 'Twee kettingen van 1.000 kg kunnen samen 2.000 kg hebben, dus dit zit wel goed,' zegt hij.",
+      conjectureQuestion: "De balk blijft precies 1.000 kg. Elke ketting tilt nog steeds 500 kg omhoog. Wat gebeurt er met de totale trekkracht in elke ketting als de hoek vlakker wordt (onder de 30°)?",
+      options: [
+        { id: "a", text: "Die blijft 500 kg per ketting, want het gewicht van de balk verandert niet.", correct: false },
+        { id: "b", text: "Die schiet omhoog tot boven de 1.000 kg — de ketting knapt omdat hij keihard zijwaarts trekt tegen de andere ketting in.", correct: true },
+        { id: "c", text: "Die wordt kleiner omdat de last over een breder stuk verdeeld wordt.", correct: false }
+      ],
+      labId: "crane",
+      labTitle: "Interactieve Bovenloopkraan — Krachtenpijlen op Schaal",
+      labInstruction: "Sleep de hoek vlakker (< 30°). Kijk naar de groene pijl (omhoog = altijd 500 kg), de oranje pijl (zijwaarts knijpen!) en de totale trekkracht.",
+      assumptions: "Statisch hijsen (geen schokken), symmetrisch zwaartepunt in het midden, gewicht kettingen verwaarloosd. Breeklimiet in model = 1.000 kg.",
+      handCalc: "Handberekening bij 30°: F_ketting = 500 kg / sin(30°) = 500 / 0,5 = 1.000 kg (exact op de limiet!). Zijwaartse knijpkracht = 500 / tan(30°) = 866 kg.",
+      explanationPlain: "Een ketting kan alleen trekken in de lijn waarin hij hangt. Om de balk niet te laten vallen, MOET elke ketting 500 kg recht omhoog leveren (groene pijl). Hoe vlakker de ketting ligt, hoe meer trekkracht er 'verloren' gaat aan zijwaarts touwtrekken tegen de andere ketting in (oranje pijl). Die twee krachten samen maken de schuine kettingkracht enorm — én knijpen de balk zelf naar binnen!",
+      explanationTable: {
+        headers: ["Hoek t.o.v. balk", "Omhoog (groen)", "Zijwaarts knijpen (oranje)", "Totale kettingkracht"],
         rows: [
           ["90° (recht omhoog)", "500 kg", "0 kg", "500 kg (veilig)"],
           ["60° (normaal)", "500 kg", "289 kg", "577 kg (veilig)"],
-          ["30° (kritisch!)", "500 kg", "866 kg", "1.000 kg (limiet bereikt!)"],
+          ["30° (kritisch)", "500 kg", "866 kg", "1.000 kg (LIMIET!)"],
           ["15° (extreem vlak)", "500 kg", "1.866 kg", "1.932 kg (GEKNAPT!)"]
         ]
       },
-      mathTitle: "De simpele wiskunde (Engineer-pet)",
-      mathBody: "In een rechthoekige driehoek is de verhouding tussen 'omhoog' en 'schuin' de **sinus** van de hoek:\n\n`Kracht in ketting = 500 kg / sin(hoek)`\n\nBij 30° is `sin(30°) = 0,5`. Delen door 0,5 is hetzelfde als **× 2**! Daarom is de kracht bij 30° precies 2 × 500 = 1.000 kg.\n*(Epistemische noot: in een echte hal werk je met veiligheidsfactoren en WLL-tabellen; belast een ketting nooit tot de breeklimiet.)*",
+      mathTitle: "De echte formule (Engineer-pet)",
+      mathBody: "`F_ketting = (F_last / 2) / sin(hoek t.o.v. balk)`\n\nEenheden: 1 kg ≈ 9,81 Newton (N), dus 1.000 kg ≈ 9.810 N (≈ 9,8 kN).",
+      selfDo: {
+        question: "Zelf doen: Je hijst een balk van 2.000 kg met twee kettingen onder een hoek van 30° (sin 30° = 0,5). Hoeveel kilo trekkracht staat er op ÉÉN ketting?",
+        options: [
+          { id: "a", text: "1.000 kg per ketting", correct: false },
+          { id: "b", text: "2.000 kg per ketting (1.000 / 0,5)", correct: true },
+          { id: "c", text: "4.000 kg per ketting", correct: false }
+        ],
+        hint: "Elke ketting moet eerst de helft van 2.000 kg (= 1.000 kg) omhoog tillen. Bij 30° verdubbelt de kracht (delen door 0,5).",
+        answer: "2.000 kg per ketting! Bij 30° draagt elke afzonderlijke ketting het volledige gewicht van de balk."
+      },
+      moneyQuestion: "Geldvraag (S3): De hal is te laag voor lange kettingen. Koop je liever een stalen evenaar (hijsbalk) van € 1.200 zodat kettingen recht omlaag hangen, of neem je 'gewoon zwaardere kettingen'?",
+      moneyAnswer: "Een evenaar! Zwaardere kettingen onder een vlakke hoek voorkomen kettingbreuk, maar knijpen je product nog steeds met tonnen zijwaartse kracht in elkaar (schade/knik!).",
+      notValidWhen: "De formule geldt NIET als het zwaartepunt niet in het midden ligt (scheve last → één ketting krijgt veel meer dan de helft!) of bij schokkend optillen (dynamische stootfactor).",
+      safetyNote: "Hijsen boven personen is verboden. Raadpleeg in de praktijk altijd de officiële WLL-hijslabels en EN 818 / NEN-normen; een simulatie maakt je niet hijsbevoegd.",
+      realWorldTest: "Houd thuis een zware boodschappentas aan een touw tussen twee handen. Trek je handen steeds verder uit elkaar (vlakker) en voel hoe hard je ineens moet trekken!",
+      companyImpact: { cash: 2000, reputation: 10 },
       hats: [
-        { hat: "Maker", action: "Hijs nooit vlakker dan 45°–60° (tophoek max 90°–120°). Is de hal te laag? Gebruik een evenaar (hijsbalk) zodat kettingen recht omlaag hangen." },
-        { hat: "Productieleider", action: "Een geknapte ketting legt je hele hal stil, kost mensenlevens en vernietigt je reputatie. Goede hijsmiddelen kosten een fractie van één ongeval." },
-        { hat: "Engineer", action: "Krachten hebben altijd een richting (vectoren). Splits schuine krachten altijd op in 'omhoog/omlaag' en 'links/rechts'." }
+        { hat: "Vakman", action: "Hijs nooit vlakker dan 45°–60° (tophoek max 90°–120°). Gebruik een evenaar bij lage hallen." },
+        { hat: "Engineer", action: "Elke schuine kracht splitst zich in een verticale (tillen) en horizontale (knijpen) component." }
       ]
     },
     {
-      id: "L2",
-      day: "Dag 2 · 09:00",
-      phase: "Fase 1 — De Werkvloer (Vanaf 0)",
-      role: "De Maker → Engineer",
+      id: "N3",
+      level: "Niveau 3",
+      phase: "Spanning, Stijfheid & Buiging",
+      role: "Vakman → Engineer",
       stam: ["S2"],
+      dependsOn: "Niveau 2 (Krachten & Moment)",
       image: "assets/pet3-engineer.jpg",
-      imageCaption: "Sterkte en stijfheid zijn twee totaal verschillende dingen — een van de duurste misverstanden in de staalbouw.",
-      title: "Buigen vs. Breken: Waarom Duurder Staal Niet Helpt",
-      subtitle: "Een stalen balk zakt te ver door. Bestel je duurder, sterker staal — of maak je hem hoger?",
-      story: "Je bouwt een stalen drager van 6 meter lang waar een zware machine op komt. Bij de proefbelasting zakt de balk 28 millimeter door — veel te veel, want de klant staat maximaal 12 mm toe. De inkoper roept: 'Bestel gewoon S355-staal in plaats van S235! Dat is 50% sterker, dus dan buigt hij minder door.'",
+      imageCaption: "Sterkte (wanneer breekt het?) en Stijfheid (hoe ver buigt het?) zijn twee totaal verschillende natuurwetten.",
+      title: "Doorbuigen vs. Breken: Waarom Duurder Staal Niet Helpt",
+      subtitle: "Je balk zakt 28 mm door (max 12 mm toegestaan). Helpt duurder S355-staal — of moet hij hoger worden?",
+      story: "Een stalen ligger van 6 meter (IPE 200, S235) draagt een machine en zakt 28 mm door; max 12 mm is toegestaan. De inkoper roept: 'Bestel gewoon S355-staal! Dat is 50% sterker, dan buigt hij minder door.'",
+      conjectureQuestion: "Helpt het om precies hetzelfde profiel in 50% sterker (en duurder) S355-staal te bestellen tegen deze doorbuiging?",
+      options: [
+        { id: "a", text: "Ja, 50% sterker staal geeft flink minder doorbuiging.", correct: false },
+        { id: "b", text: "Nee, S355 buigt op de millimeter exact even ver door als S235.", correct: true },
+        { id: "c", text: "Ja, maar alleen bij korte balken.", correct: false }
+      ],
       labId: "beam",
-      labTitle: "Interactieve Animatie — De Doorbuigende Balk",
-      labInstruction: "Wissel eerst tussen S235 en S355 (kijk naar de doorbuiging!). Verhoog daarna de balkhoogte (h) of verkort de lengte (L).",
-      conjectureQuestion: "Helpt het om precies hetzelfde balkprofiel in sterker (en duurder) S355-staal te bestellen om de doorbuiging van 28 mm terug te brengen?",
-      options: [
-        { id: "a", text: "Ja, 50% sterker staal geeft ongeveer 50% minder doorbuiging.", correct: false },
-        { id: "b", text: "Nee, S355 buigt op de millimeter precies even ver door als S235.", correct: true },
-        { id: "c", text: "Ja, maar alleen als de balk langer is dan 4 meter.", correct: false }
-      ],
-      explanationPlain: "Sterkte en stijfheid zijn twee compleet andere eigenschappen! **Stijfheid** (hoeveel iets meeveert) komt uit de atoombindingen van ijzer — en die zijn voor bijna alle staalsoorten (S235, S355, zelfs pantserstaal) exact gelijk! **Sterkte** bepaalt alleen wanneer hij *blijvend* krom blijft staan. Wil je minder doorbuiging? Dan moet je de **vorm** veranderen: maak de balk hoger (of korter).",
+      labTitle: "Interactieve Balk-Buigtest (S235 vs. S355 vs. Hoogte³)",
+      labInstruction: "Wissel tussen S235 en S355 (kijk naar de rode balk: 0,0 mm verschil!). Verhoog daarna de profielhoogte (h) of verkort de lengte (L).",
+      assumptions: "Vrij opgelegde elastische ligger met puntlast in het midden. E-modulus voor zowel S235 als S355 = 210 GPa.",
+      handCalc: "Handberekening: h gaat van 200 mm naar 280 mm (1,4× hoger). Omdat I met h³ groeit: 1,4³ = 2,74× stijver → doorbuiging zakt van 28 mm naar 28 / 2,74 = 10,2 mm (≤ 12 mm, goedgekeurd!).",
+      explanationPlain: "**Stijfheid** (hoeveel staal meeveert) komt uit de atoombinding van ijzer — die is voor S235, S355 en zelfs pantserstaal praktisch gelijk (E ≈ 210 GPa). **Sterkte** bepaalt alleen wanneer het *blijvend* krom blijft staan. Wil je minder doorbuiging? Verander de **vorm**: maak de balk hoger (telt tot de 3e macht!) of korter (telt óók tot de 3e macht!).",
       explanationTable: {
-        headers: ["Ingreep", "Effect op doorbuiging", "Waarom?"],
+        headers: ["Ingreep", "Effect op doorbuiging", "Mechanisme"],
         rows: [
-          ["S235 → S355 (duurder staal)", "0% minder (exact gelijk!)", "Stijfheid van staal (E) verandert niet"],
-          ["Balk 2× zo breed maken", "2× minder doorbuiging", "Recht evenredig met de breedte"],
-          ["Balk 2× zo HOOG maken", "8× minder doorbuiging!", "Hoogte telt tot de 3e macht (2 × 2 × 2 = 8)"],
-          ["Extra steunpoot in het midden", "8× tot 16× minder!", "Lengte telt tot de 3e macht"]
+          ["S235 → S355 (duurder staal)", "0% minder (exact gelijk!)", "E-modulus blijft ~210 GPa"],
+          ["Profiel 2× zo HOOG", "8× minder doorbuiging", "Vormstijfheid I groeit met h³"],
+          ["Steunpoot in het midden (L / 2)", "8× tot 16× minder!", "Overspanning telt met L³"]
         ]
       },
-      mathTitle: "De simpele wiskunde (Engineer-pet)",
-      mathBody: "De doorbuiging van een balk in het midden is:\n\n`Doorbuiging = (Kracht × Lengte³) / (48 × E × I)`\n\n• **E** = materiaalstijfheid (voor alle staal ~210.000 MPa)\n• **I** = vormstijfheid (groeit met `hoogte³`!)\n• Let op: de **sterkte (vloeigrens)** staat niet eens in deze formule!",
+      mathTitle: "De echte formule (Engineer-pet)",
+      mathBody: "`δ = (F · L³) / (48 · E · I)`\n\nLet op: vloeigrens `Re` (235 vs. 355 MPa) komt helemaal NIET voor in deze formule!",
+      selfDo: {
+        question: "Zelf doen: Je hebt een stalen balk die 32 mm doorbuigt. Je zet precies in het midden een extra steunpoot zodat de overspanning L halveert (L/2). Hoeveel keer kleiner wordt de doorbuiging door dat L³-effect?",
+        options: [
+          { id: "a", text: "2× kleiner (16 mm)", correct: false },
+          { id: "b", text: "Minimaal 8× kleiner (≤ 4 mm), want (1/2)³ = 1/8!", correct: true },
+          { id: "c", text: "Blijft gelijk want de last verandert niet.", correct: false }
+        ],
+        hint: "Lengte L staat tot de DERDE macht (L × L × L). Wat is 0,5 × 0,5 × 0,5?",
+        answer: "Minimaal 8× kleiner (zelfs nog gunstiger bij doorgaande ligger). Een simpele steunpoot verslaat elke dure staalsoort!"
+      },
+      moneyQuestion: "Geldvraag (S3): S355 kost ~10% meer dan S235. Wanneer IS duurder S355 wél slim voor je portemonnee?",
+      moneyAnswer: "Wanneer doorbuiging al ruim goed is (korte, hoge ligger of trekstang), en je gewicht wilt besparen op de sterktegrens (bijv. bij een kraanarm of vrachtwagenchassis).",
+      notValidWhen: "Geldt NIET meer zodra de spanning boven de vloeigrens (Re) komt — dan veert S235 niet meer terug (blijvend krom), terwijl S355 nog heel blijft. En bij slanke kolommen onder druk domineert Euler-knik!",
+      safetyNote: "Dragende bouw- en machineconstructies moeten altijd berekend en getoetst worden door een bevoegd constructeur volgens Eurocode 3 (EN 1993).",
+      realWorldTest: "Pak een plastic liniaal: buig hem plat (makkelijk!) en probeer hem daarna op zijn smalle kant te buigen (onmogelijk!). Dat is h³ in je eigen handen.",
+      companyImpact: { cash: 2500, reputation: 10 },
       hats: [
-        { hat: "Maker", action: "Leg een plank of koker altijd op zijn kant (hoog), nooit plat. Dat voel je meteen: 8× stijver voor hetzelfde gewicht!" },
-        { hat: "Directeur", action: "Je hebt zojuist duizenden euro's aan onnodig duur S355-staal en een mislukte levering voorkomen." },
-        { hat: "Engineer", action: "Scheid altijd: 'Buigt hij te ver door?' (Stijfheid E·I) vs. 'Blijft hij krom of breekt hij?' (Sterkte Re)." }
+        { hat: "Vakman", action: "Plaats kokers en strippen altijd op hun hoge kant als ze moeten dragen." },
+        { hat: "Directeur", action: "Voorkom dure foutbestellingen: vraag bij elke staal-upgrade of het probleem sterkte of stijfheid is." }
       ]
     },
     {
-      id: "L3",
-      day: "Dag 3 · 08:30",
-      phase: "Fase 2 — De Productieleider & Directeur",
-      role: "Productieleider → Directeur",
-      stam: ["S3"],
-      image: "assets/pet2-productieleider.jpg",
-      imageCaption: "Druk bezig zijn in de hal is niet hetzelfde als geld verdienen. Kijk waar het werk zich opstapelt.",
-      title: "Geld & Flow: Waarom Een Volle Hal Toch Failliet Gaat",
-      subtitle: "Twee wetten die elke ondernemer moet kennen: de Bottleneck en het verschil tussen Winst en Cash.",
-      story: "De orders stromen binnen! De hal staat vol met half-afgewerkte frames. Op papier maak je dit jaar € 200.000 winst. Toch belt de bank dat je de salarissen vrijdag niet kunt betalen. Tegelijk staat er een machineverkoper op de stoep: 'Koop een 2× snellere lasersnijder voor € 350.000!' Terwijl je laser maar 60% van de dag draait en de lasafdeling 3 weken achterloopt.",
-      labId: "factory",
-      labTitle: "Interactieve Animatie — Bottleneck & Cashflow-klok",
-      labInstruction: "Test wat er gebeurt als je de Lasersnijder (geen bottleneck) versnelt versus de Lasafdeling (wel bottleneck). Schuif daarna met de betaaltermijn van klanten.",
-      conjectureQuestion: "Je lasafdeling is de flessenhals (100% vol, 3 weken achterstand). Je lasersnijder draait maar 60%. Wat levert een 2× snellere lasersnijder van € 350.000 op voor je maandomzet?",
-      options: [
-        { id: "a", text: "Ongeveer 30% tot 50% meer omzet, want het begin van de lijn gaat twee keer zo snel.", correct: false },
-        { id: "b", text: "€ 0 extra omzet — het stapelt alleen maar meer onafgemaakt staal op voor de lassers en vreet je bankrekening leeg.", correct: true },
-        { id: "c", text: "Meer winst omdat je minder stroom verbruikt per plaat.", correct: false }
-      ],
-      explanationPlain: "Een fabriek is een ketting: de zwakste schakel (de **bottleneck**, hier de lassers) bepaalt hoeveel producten er aan het eind de deur uitrijden. Alles wat je vóór de bottleneck sneller maakt, wordt een berg duur metaal op de vloer (onderhanden werk). En over dat faillissement met € 200.000 winst: **winst** staat op papier zodra je een factuur stuurt, maar **cash** staat pas op je bank als de klant betaalt. Als jij staal na 14 dagen betaalt en je klant pas na 90 dagen, groei je jezelf kapot.",
-      explanationTable: {
-        headers: ["Begrip", "Wat het echt betekent in de hal", "Valkuil"],
-        rows: [
-          ["Bottleneck (ToC)", "De traagste stap bepaalt de totale omzet", "Geld uitgeven aan snellere machines op de verkeerde plek"],
-          ["Winst vs. Cashflow", "Winst = papier; Cash = geld op de bank vandaag", "Snel groeien met lange betaaltermijnen → failliet met winst"],
-          ["Idiot Index", "Eindprijs gedeeld door grondstofprijs", "Hoge index = zoeklamp: is het verspilling of echte precisie?"]
-        ]
-      },
-      mathTitle: "De simpele wiskunde (Directeur-pet)",
-      mathBody: "• **Idiot Index** = `Verkoopprijs / Grondstofkosten`\n  Voorbeeld: frame van 200 kg staal (€ 1,20/kg = € 240 materiaal) verkocht voor € 2.400 → Idiot Index = **10**.\n• **Werkkapitaal-gat** = `(Dagen tot klant betaalt − Dagen tot jij betaalt) × Dagelijkse kosten`.",
-      hats: [
-        { hat: "Productieleider", action: "Bescherm de bottleneck (lassers): laat hen nooit zoeken naar tekeningen, materiaal of gereedschap. Elk verloren uur op de bottleneck is voorgoed verloren omzet." },
-        { hat: "Directeur", action: "Vraag aanbetalingen (bijv. 30% bij opdracht, 40% bij halffabricaat) zodat de klant jouw staalinkoop financiert." },
-        { hat: "Ondernemer", action: "Investeer pas in nieuwe machines als ze aantoonbaar de bottleneck vergroten." }
-      ]
-    },
-    {
-      id: "L4",
-      day: "Dag 4 · 11:00",
-      phase: "Fase 1 & 3 — Werkvloer naar Engineer",
-      role: "De Maker → Engineer",
-      stam: ["S4"],
-      image: "assets/pet3-engineer.jpg",
-      imageCaption: "Warmte is de grootste onzichtbare geldverbrander in de staalbouw — tenzij je weet hoe krimp werkt.",
-      title: "Vuur & Staal: Waarom Warmstoken Een Balk Korter Maakt",
-      subtitle: "Na het lassen staat je dure balk 14 mm krom. Welke kant op — en hoe buig je hem met een brander weer recht?",
-      story: "Een lasser heeft aan de bovenkant van een kaarsrechte stalen balk van 6 meter een lange las gelegd. Nadat de balk is afgekoeld, ligt hij als een banaan op de bokken: 14 millimeter krom! De klant weigert hem zo. Je moet kiezen: weggooien (€ 1.800 schade) of rechtstoken met de gasbrander.",
-      labId: "heat",
-      labTitle: "Interactieve Animatie — Verhitten, Stuiken & Krimpen",
-      labInstruction: "Klik door de 3 fases (1. Koud → 2. Roodheet gestookt → 3. Afgekoeld) en zie waarom de verhitte zijde korter wordt!",
-      conjectureQuestion: "Je stookt alleen de BOVENKANT van een rechte stalen balk plaatselijk roodheet en laat hem daarna rustig afkoelen. Hoe staat de balk na afkoeling?",
-      options: [
-        { id: "a", text: "BOL aan de bovenkant (bovenkant langer geworden door de warmte).", correct: false },
-        { id: "b", text: "Weer kaarsrecht, want wat uitzet krimpt precies even ver terug.", correct: false },
-        { id: "c", text: "HOL aan de bovenkant (bovenkant is korter geworden en trekt de uiteinden omhoog).", correct: true }
-      ],
-      explanationPlain: "Dit voelt tegenintuïtief, maar is puur gezond verstand als je het in 3 stappen ziet: (1) Het rode hete stukje staal *wil* uitzetten, maar het koude, keiharde staal eromheen houdt het tegen. (2) Roodheet staal is zo zacht als klei: het wordt door het koude staal in elkaar gedrukt (**stuiken** — het wordt iets dikker en korter). (3) Als het daarna afkoelt, krimpt dat al ingedrukte stukje nóg verder. Resultaat: de hete kant wordt **korter** en trekt de balk **hol**!",
-      explanationTable: {
-        headers: ["Fase", "Wat gebeurt er in het staal?", "Vorm van de balk"],
-        rows: [
-          ["1. Koud", "Alles op kamertemperatuur", "Kaarsrecht"],
-          ["2. Roodheet (600 °C)", "Hete zone wil uitzetten, koud staal blokkeert → plastisch in elkaar gedrukt (stuiken)", "Tijdelijk licht bol"],
-          ["3. Afgekoeld", "Ingedrukte zone krimpt thermisch terug", "Blijvend HOL (korter aan hete zijde)"]
-        ]
-      },
-      mathTitle: "De simpele wiskunde (Engineer-pet)",
-      mathBody: "Vrije uitzetting van staal:\n\n`ΔL = α × Lengte × ΔT`\n\nEzelsbruggetje voor in de hal: **10 meter staal** wordt bij **10 °C** temperatuurverschil ongeveer **1,2 mm** langer of korter (`α ≈ 12 × 10⁻⁶ /°C`).",
-      hats: [
-        { hat: "Maker", action: "Staat een balk hol boven door een las bovenop? Stook dan wigvormig aan de ONDERKANT (de lange kant) om hem weer recht te trekken." },
-        { hat: "Engineer", action: "Voorkom kromtrekken op tekening: las symmetrisch (boven én onder), gebruik onderbroken lassen of span de balk vooraf tegengesteld voor." },
-        { hat: "Directeur", action: "Herstelwerk (richten) kost makkelijk 20% van je projectmarge. Voorkomen in het ontwerp is 10× goedkoper dan richten op de vloer." }
-      ]
-    },
-    {
-      id: "L5",
-      day: "Dag 5 · 10:00",
-      phase: "Fase 3 — De Engineer",
-      role: "De Engineer",
+      id: "N4",
+      level: "Niveau 4",
+      phase: "Staal als Materiaal",
+      role: "Engineer",
       stam: ["S5"],
+      dependsOn: "Niveau 3 (Spanning & Sterkte)",
       image: "assets/pet3-engineer.jpg",
-      imageCaption: "Staal is geen dood blok grijs metaal — van binnen is het een kristalstructuur die reageert op hoe snel je afkoelt.",
-      title: "Staal van Binnen: Waarom Sterker Staal Kan Scheuren",
-      subtitle: "Een dikke las lijkt vandaag perfect — en scheurt morgenochtend spontaan doormidden.",
-      story: "Je last een dikke, extra sterke staalplaat (S460) in een koude winterhal (5 °C) zonder voor te verwarmen. Om 17:00 uur ziet de las er schitterend uit. De volgende ochtend om 08:00 uur hoor je een droge knal: naast de las zit een scheur van 15 centimeter.",
-      labId: "steel",
-      labTitle: "Interactieve Animatie — Afkoelsnelheid & Staalstructuur",
-      labInstruction: "Sleep de afkoelsnelheid omhoog (koud dik staal, niet voorverwarmd) en kijk wat er in het kristalrooster gebeurt.",
-      conjectureQuestion: "Waarom kan een duurdere, sterkere staalsoort (zoals S460) in een gelaste constructie gevaarlijker zijn dan gewoon S235-staal?",
+      imageCaption: "Staal is geen dood grijs blok — van binnen verandert de kristalstructuur door hoe snel je afkoelt.",
+      title: "Staal van Binnen: Hardheid, Taaiheid & Waterstofscheuren",
+      subtitle: "Waarom een dikke las in duur, sterk staal vandaag perfect lijkt — en morgenochtend spontaan knapt.",
+      story: "In een koude winterhal (5 °C) last een collega een dikke plaat hogesterktestaal (S460) zonder voor te verwarmen. Om 17:00 uur ziet de las er spiegelglad uit. De volgende ochtend om 08:00 uur zit er een scheur van 15 cm strak naast de las.",
+      conjectureQuestion: "Waarom kan duurder, sterker staal (zoals S460) in een gelaste constructie juist GEVAARLIJKER zijn dan gewoon S235-staal?",
       options: [
-        { id: "a", text: "Omdat sterk staal sneller roest dan gewoon staal.", correct: false },
-        { id: "b", text: "Omdat sterk staal bij snel afkoelen keihard en glasbros wordt (martensiet) en door ingesloten waterstof uren later kan scheuren.", correct: true },
-        { id: "c", text: "Omdat S460 smelt bij een lagere temperatuur.", correct: false }
+        { id: "a", text: "Omdat S460 sneller wegsmelt tijdens het lassen.", correct: false },
+        { id: "b", text: "Omdat het bij snelle afkoeling keihard en glasbros wordt (martensiet) en door vocht/waterstof uren later spontaan kan scheuren.", correct: true },
+        { id: "c", text: "Omdat S460 niet magnetisch is.", correct: false }
       ],
-      explanationPlain: "Sterk staal bevat extra koolstof en legeringselementen. Als je dat heet last en het koelt razendsnel af (omdat de dikke koude plaat alle warmte wegzuigt), krijgen de atomen geen tijd om netjes te gaan liggen. Ze bevriezen in een keiharde, glasbrosse structuur (**martensiet**). Zit er een spoortje vocht/roest bij de las (waterstof), dan bouwt dat urenlang druk op tot het brosse staal knapt — zonder waarschuwing!",
+      labId: "steel",
+      labTitle: "Interactieve Microstructuur — Afkoelsnelheid na Lassen",
+      labInstruction: "Sleep de afkoelsnelheid omhoog (dik koud staal, niet voorverwarmd) en zie hoe taaie korrels veranderen in brosse martensiet-naalden + scheur.",
+      assumptions: "Schematisch metallurgisch model voor constructiestaal met hoger koolstofequivalent (Ceq > 0,42).",
+      handCalc: "Voorbeeld Ceq = C(0,20) + Mn(1,50)/6 = 0,20 + 0,25 = 0,45 (> 0,40 → voorverwarmen vereist volgens lasprocedure!).",
+      explanationPlain: "Sterker staal heeft meer koolstof/legeringselementen. Koelt het na het lassen razendsnel af (omdat de koude dikke plaat alle warmte wegzuigt), dan bevriezen de atomen in keihard, glasbros **martensiet**. Zit er ook een beetje waterstof bij (uit vocht, roest of olie), dan perst dat urenlang tegen de brosse structuur tot hij met een knal scheurt.",
       explanationTable: {
-        headers: ["Afkoeling na lassen", "Structuur in het staal", "Gedrag in de praktijk"],
+        headers: ["Afkoeling", "Kristalstructuur", "Gedrag in de hal"],
         rows: [
-          ["Langzaam (voorverwarmd)", "Ferriet / Perliet", "Taai — buigt eerst voordat het breekt (veilig)"],
-          ["Razendsnel (koud + dik)", "Martensiet", "Keihard maar glasbros — risico op plotselinge scheuren na 24 uur"]
+          ["Langzaam (voorverwarmd)", "Ferriet + Perliet", "Taai — buigt eerst voordat het breekt"],
+          ["Snel (koud dik staal)", "Martensiet", "Keihard maar glasbros → risico op koude scheuren na 24–48 uur"]
         ]
       },
-      mathTitle: "De simpele wiskunde (Engineer-pet)",
-      mathBody: "Lasbaarheid schat je in met het **Koolstofequivalent (Ceq)**:\n\n`Ceq = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15`\n\nVuistregel: bij `Ceq > 0,40` en dikke platen → **voorverwarmen** en droog lassen verplicht!",
+      mathTitle: "Koolstofequivalent (Engineer-pet)",
+      mathBody: "`Ceq = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15`\n\nHoe hoger `Ceq`, hoe sneller martensiet ontstaat bij afkoelen.",
+      selfDo: {
+        question: "Zelf doen: Je moet dik S460-staal lassen op een koude maandagochtend. Welke 2 dingen doe je VOORAF om scheuren te voorkomen?",
+        options: [
+          { id: "a", text: "Extra snel afkoelen met water na het lassen.", correct: false },
+          { id: "b", text: "Lasnaad kurkdroog/roestvrij maken én het staal voorverwarmen volgens lasprocedure (WPS).", correct: true },
+          { id: "c", text: "Gewoon dikker lassen zodat het sterker wordt.", correct: false }
+        ],
+        hint: "Waterstofscheuren hebben 3 ingrediënten nodig: bros staal (snel afkoelen), waterstof (vocht/roest) en spanning. Neem de eerste twee weg!",
+        answer: "Schoon/droog maken (geen waterstof) + voorverwarmen (langzame afkoeling → geen martensiet)."
+      },
+      moneyQuestion: "Geldvraag (S3): Waarom kost voorverwarmen en droog lassen van € 150 aan gas/tijd je minder dan 'het maar gokken'?",
+      moneyAnswer: "Een uitgestelde scheur die pas na levering op de bouwplaats of op een schip wordt ontdekt kost € 15.000+ aan herstel op locatie, kraanhuur en reputatieschade.",
+      notValidWhen: "Geldt NIET voor dun zacht S235-plaatwerk (< 15 mm, lage Ceq) waar bijna geen martensiet ontstaat — voorverwarmen zou daar pure tijdverspilling zijn.",
+      safetyNote: "Werk bij kritische lassen altijd volgens een gekwalificeerde lasprocedure (WPS / EN ISO 15614) en laat lassen keuren (NDO) na 24–48 uur wachttijd.",
+      realWorldTest: "Buig thuis een gewone paperclip (taai staal: buigt ver door) en vergelijk het gevoel met een hard stalen mesje of naald (hard maar knapt ineens).",
+      companyImpact: { cash: 2000, reputation: 10 },
       hats: [
-        { hat: "Maker", action: "Maak lasnaden altijd droog, schoon en roestvrij. Dik sterk staal? Altijd voorverwarmen volgens lasprocedure." },
-        { hat: "Engineer", action: "Kies nooit blind 'sterker staal'. Vermoeiingsscheuren bij lassen groeien in S460 vaak net zo snel als in S235." },
-        { hat: "Directeur", action: "Kritische lassen in hogesterktestaal keur je pas na 24–48 uur. Een scheur op locatie bij de klant kost je het hele project." }
+        { hat: "Vakman", action: "Slijp roest en vocht weg, droog je elektrodes en schrik hete lassen NOOIT af met water." },
+        { hat: "Productieleider", action: "Plan bij hogesterktestaal altijd 24–48 uur wachttijd in vóór de eindkeuring." }
       ]
     },
     {
-      id: "L6",
-      day: "Dag 6 · 09:00",
-      phase: "Fase 2 & 3 — Productieleider & Engineer",
+      id: "N5",
+      level: "Niveau 5",
+      phase: "Warmte, Lassen & Richten",
+      role: "Vakman → Engineer",
+      stam: ["S4"],
+      dependsOn: "Niveau 4 (Staal & Temperatuur)",
+      image: "assets/pet3-engineer.jpg",
+      imageCaption: "Warmte is de grootste onzichtbare geldverbrander in de staalbouw — wie krimp snapt, kan krom staal weer rechtstoken.",
+      title: "Warmte: Uitzetten, Stuiken, Kromtrekken & Richten",
+      subtitle: "Na het lassen staat een 6 meter lange balk 14 mm krom. Welke kant op — en waar zet je de brander?",
+      story: "Een lasser legt een doorlopende las aan de BOVENKANT van een kaarsrechte kokerligger van 6 meter. Na afkoeling staat de ligger 14 mm krom als een banaan. De klant weigert hem zo.",
+      conjectureQuestion: "Je stookt alleen de BOVENKANT van een rechte stalen balk plaatselijk roodheet en laat hem rustig afkoelen. Trekt de balk na afkoeling HOL of BOL aan de bovenkant?",
+      options: [
+        { id: "a", text: "BOL boven (bovenkant is uitgezet en langer geworden).", correct: false },
+        { id: "b", text: "Weer kaarsrecht (uitzetten en krimpen heffen elkaar op).", correct: false },
+        { id: "c", text: "HOL boven (de verhitte bovenkant is korter geworden en trekt de uiteinden omhoog).", correct: true }
+      ],
+      labId: "heat",
+      labTitle: "Interactieve 3-Fasen Animatie — Verhitten, Stuiken & Krimpen",
+      labInstruction: "Klik door Stap 1 (Koud) → Stap 2 (Roodheet & Stuiken) → Stap 3 (Afgekoeld = HOL) om het mechanisme met eigen ogen te zien.",
+      assumptions: "Vrije stalen balk zonder externe klemmen, lokale verhitting tot ~600 °C (kersrood).",
+      handCalc: "Vrije uitzetting: ΔL = 12×10⁻⁶ × 6.000 mm × 600 °C ≈ 43 mm als hij vrij was. Omdat het koude staal blokkeert, wordt een deel plastisch gestuikt → blijvende krimp!",
+      explanationPlain: "Roodheet staal wil uitzetten, maar het koude, stijve staal eronder houdt het tegen. Omdat roodheet staal zacht is als klei, wordt het in elkaar gedrukt (**stuiken**). Zodra het daarna afkoelt, krimpt dat al kortere stukje nóg verder. Resultaat: de verhitte (of gelaste) kant wordt **korter** en trekt de balk **HOL**!",
+      explanationTable: {
+        headers: ["Stap", "Wat gebeurt er in het metaal?", "Vorm van de balk"],
+        rows: [
+          ["1. Koud", "Alles 20 °C, spanningsvrij", "Kaarsrecht"],
+          ["2. Roodheet", "Koud staal blokkeert uitzetting → hete zone wordt ingedrukt (stuiken)", "Tijdelijk licht bol"],
+          ["3. Afgekoeld", "Ingedrukte zone krimpt thermisch terug", "Blijvend HOL (korter boven)"]
+        ]
+      },
+      mathTitle: "Thermische uitzetting (Engineer-pet)",
+      mathBody: "`ΔL = α · L₀ · ΔT` (voor staal: `α ≈ 12 × 10⁻⁶ /°C`)\n\nHal-regel: **10 meter staal × 10 °C ≈ 1,2 mm** lengteverandering.",
+      selfDo: {
+        question: "Zelf doen: De balk staat door een las aan de BOVENKANT nu HOL boven (uiteinden wijzen omhoog). Aan welke kant moet je wigvormig warmstoken om hem weer recht te trekken?",
+        options: [
+          { id: "a", text: "Nog een keer aan de bovenkant stoken.", correct: false },
+          { id: "b", text: "Aan de ONDERKANT (de lange/bolle kant), zodat die kant ook korter krimpt!", correct: true },
+          { id: "c", text: "Precies in het midden van de zijkant.", correct: false }
+        ],
+        hint: "Onthoud de wet: warmstoken + afkoelen maakt die kant KORTER. Welke kant is nu te lang?",
+        answer: "Aan de ONDERKANT (de lange kant). Door die kant gecontroleerd te verkorten trekt de balk weer kaarsrecht!"
+      },
+      moneyQuestion: "Geldvraag (S3): Richtwerk met een brander kost 4 uur arbeid (€ 300) + gas. Hoe voorkom je deze kosten bij de volgende 10 balken?",
+      moneyAnswer: "Ontwerp en las symmetrisch (boven én onder), gebruik onderbroken (ketting)lassen of span de balk vooraf tegengesteld voor — voorkomen is 10× goedkoper dan richten.",
+      notValidWhen: "Geldt NIET als je de hele balk gelijkmatig in een oven verhit (dan zet alles vrij uit zonder blokkade, dus geen stuiken) en let bij fijnkorrelig/veredeld staal op max stooktemperatuur!",
+      safetyNote: "Warmstoken met acetyleen/zuurstof mag alleen na instructie en met vlamdovers, brandblusser en brandwacht. Stook constructiestaal niet boven ~650 °C (kersrood).",
+      realWorldTest: "Bekijk op een zonnige dag eens een donkere stalen brugleuning of spoorrails (uitzettingsvoegen!) — zonder ruimte zou de rails door dezelfde drukkracht kromknikken.",
+      companyImpact: { cash: 1800, reputation: 10 },
+      hats: [
+        { hat: "Vakman", action: "Las nooit eerst één hele kant vol; wissel links/rechts en boven/onder af om warmte in balans te houden." },
+        { hat: "Engineer", action: "Elke overbodige millimeter lasdikte voegt kwadratisch meer warmte en krimp toe. Schrijf geen onnodig dikke lassen voor!" }
+      ]
+    },
+    {
+      id: "N6",
+      level: "Niveau 6",
+      phase: "Tekening, Toleranties & Meten",
       role: "Productieleider → Engineer",
       stam: ["S6"],
+      dependsOn: "Niveau 1 (Meten) & Niveau 5 (Uitzetting)",
       image: "assets/pet2-productieleider.jpg",
-      imageCaption: "Op papier is alles exact. In de echte wereld heeft elke zaagsnede een afwijking — en fouten tellen op.",
-      title: "Meten & Passen: Waarom 5 'Goede' Delen Toch Niet Passen",
-      subtitle: "Elk onderdeel valt netjes binnen de tekening. Toch past het frame op de bouwplaats niet tussen de ankers.",
-      story: "Je produceert vijf koppelbare stalen secties van elk 2.000 mm, met een toegestane afwijking van ±0,5 mm. De kwaliteitscontroleur meet elk deel los op in de winterhal (4 °C): alle vijf zijn 2.000,5 mm — goedgekeurd! In de zomer (24 °C) probeert de montageploeg ze op locatie (10.000 mm ruimte) ertussen te krijgen. Het past niet.",
+      imageCaption: "Op een CAD-scherm is alles exact 2.000,000 mm. In de echte hal telt elke halve millimeter op.",
+      title: "Toleranties & Meten: Waarom 5 'Goede' Delen Niet Passen",
+      subtitle: "Elk los onderdeel valt binnen tekening (±0,5 mm). Toch loopt de montage in de zomer muurvast.",
+      story: "Vijf stalen secties van 2.000 mm (±0,5 mm) worden in de winterhal (4 °C) allemaal op 2.000,5 mm gezaagd en goedgekeurd. In de zomer (24 °C) moeten ze op locatie tussen twee ankers van exact 10.000 mm passen.",
+      conjectureQuestion: "Alle 5 losse delen vielen keurig binnen ±0,5 mm. Past de rij van 5 delen in de zomer tussen de ankers op 10.000 mm?",
+      options: [
+        { id: "a", text: "Ja, want elk onderdeel is goedgekeurd door de kwaliteitscontrole.", correct: false },
+        { id: "b", text: "Nee, 5 × +0,5 mm (+2,5 mm) én 20 °C opwarming (+2,4 mm) maken het geheel bijna 5 mm te lang!", correct: true },
+        { id: "c", text: "Ja, want kleine fouten heffen elkaar altijd automatisch op.", correct: false }
+      ],
       labId: "tolerance",
-      labTitle: "Interactieve Animatie — Tolerantie-opstapeling & Temperatuur",
-      labInstruction: "Schuif de fout per onderdeel en het temperatuurverschil tussen hal en bouwplaats. Zie hoe kleine fouten een groot probleem worden.",
-      conjectureQuestion: "Alle 5 onderdelen vallen binnen ±0,5 mm. Waarom past de rij van 5 delen in de zomer tóch niet in het gat van 10.000 mm?",
-      options: [
-        { id: "a", text: "Omdat 5 keer +0,5 mm al +2,5 mm optelt, én het staal door 20 °C opwarming nog eens ~2,4 mm langer wordt (totaal bijna 5 mm te lang!).", correct: true },
-        { id: "b", text: "Omdat de rolmaat in de zomer korter wordt.", correct: false },
-        { id: "c", text: "Omdat fouten elkaar altijd automatisch opheffen tot 0.", correct: false }
-      ],
-      explanationPlain: "In de praktijk heffen fouten elkaar niet magisch op — zeker niet als één zaagmachine structureel 0,5 mm te lang zaagt. Vijf 'goede' delen van +0,5 mm zijn samen **+2,5 mm** te lang (tolerantie-opstapeling of *stack-up*). Tel daar de thermische uitzetting van 10 meter staal bij 20 °C temperatuurverschil bij op (**+2,4 mm**) en je staat op de bouwplaats met een constructie die bijna **5 mm** te lang is.",
+      labTitle: "Interactieve Stack-Up & Temperatuur Simulator",
+      labInstruction: "Schuif de zaagafwijking per deel en het temperatuurverschil. Zie hoe 5 'goede' delen samen tegen het anker botsen.",
+      assumptions: "5 delen in serie van 2.000 mm (totaal 10.000 mm), staal α = 12×10⁻⁶ /°C, vaste betonnen ankers.",
+      handCalc: "Handberekening: Stack-up = 5 × 0,5 = +2,5 mm. Temperatuur = 12×10⁻⁶ × 10.000 × 20 °C = +2,4 mm. Totaal = +4,9 mm te lang!",
+      explanationPlain: "Als één zaagmachine structureel iets aan de lange kant zaagt, tellen alle kleine fouten bij elkaar op (**stack-up**). Tel daar het temperatuurverschil tussen een koude winterhal en een warme zomerbouwplaats bij op en je constructie past niet. Daarom meet je altijd vanaf één vast nulpunt (**datum**) én ontwerp je stelruimte (slobgaten/stelplaten).",
       explanationTable: {
-        headers: ["Oorzaak", "Afwijking", "Oplossing in ontwerp (DFM)"],
+        headers: ["Foutbron", "Grootte", "Oplossing"],
         rows: [
-          ["5× +0,5 mm zaagfout (stack-up)", "+2,5 mm", "Meet vanaf één vast nulpunt (datum) i.p.v. doorstapelen"],
-          ["20 °C warmer op bouwplaats", "+2,4 mm", "Maak slobgaten of verstelbare pasplaten op de eindmontage"],
-          ["Totaal probleem op locatie", "+4,9 mm (past niet!)", "Krappe toleranties kosten exponentieel geld — alleen waar nodig"]
+          ["5× +0,5 mm in serie", "+2,5 mm", "Meet vanaf één vast referentievlak (datum)"],
+          ["20 °C warmer op locatie", "+2,4 mm", "Ontwerp slobgaten of pasplaten aan de uiteinden"],
+          ["Totaal verschil", "+4,9 mm", "Krappe toleranties alleen waar functioneel nodig!"]
         ]
       },
-      mathTitle: "De simpele wiskunde (Engineer-pet)",
-      mathBody: "• **Worst-case stack-up:** `Totaal = t₁ + t₂ + t₃ + t₄ + t₅ = 5 × 0,5 = 2,5 mm`\n• **Thermische uitzetting:** `ΔL = 12×10⁻⁶ × 10.000 mm × 20 °C = 2,4 mm`\n• **Totaal:** `4,9 mm` afwijking terwijl elk deel 'goedgekeurd' was.",
+      mathTitle: "Stack-up & Thermische meetfout (Engineer-pet)",
+      mathBody: "• Worst-case: `T_totaal = |t₁| + |t₂| + ... + |tₙ|`\n• Thermisch: `ΔL = 0,012 × L(m) × ΔT(°C)` (in mm)",
+      selfDo: {
+        question: "Zelf doen: Je moet 4 stalen platen van 1.000 mm achter elkaar plaatsen, elk met max +0,4 mm afwijking. Wat is de ergste (worst-case) totale afwijking?",
+        options: [
+          { id: "a", text: "+0,4 mm", correct: false },
+          { id: "b", text: "+1,6 mm (4 × 0,4 mm)", correct: true },
+          { id: "c", text: "+4,0 mm", correct: false }
+        ],
+        hint: "In het slechtste geval zijn alle 4 de platen +0,4 mm te lang. Tel ze op.",
+        answer: "+1,6 mm. Houd daar op je tekening rekening mee met minimaal 2 mm stelruimte!"
+      },
+      moneyQuestion: "Geldvraag (S3): Een tekenaar zet overal op een grof frame '±0,1 mm' in plaats van '±1,0 mm'. Wat doet dat met jouw kostprijs?",
+      moneyAnswer: "De kostprijs schiet vaak 2× tot 4× omhoog (extra CNC-nabewerking, langzamer werken, meer afkeur) terwijl de klant het verschil niet eens merkt!",
+      notValidWhen: "Worst-case optellen is te streng bij grote massaproductie (10.000 stuks met willekeurige spreiding) — daar gebruiken engineers statistische optelling (RSS = √Σt²).",
+      safetyNote: "Ga nooit op de bouwplaats met geweld (voorhamer/kettingtakel) een te lange stalen balk tussen kolommen forceren — dat zet enorme onberekende spanningen op het gebouw.",
+      realWorldTest: "Leg 5 identieke boeken of plankjes strak tegen elkaar en meet ze één voor één én allemaal samen. Vergelijk de som met de totale lengte.",
+      companyImpact: { cash: 2200, reputation: 10 },
       hats: [
-        { hat: "Maker", action: "Meet grote constructies altijd vanaf één vast referentiepunt (nulpunt), niet steeds vanaf het vorige gat." },
-        { hat: "Engineer", action: "Ontwerp altijd stelruimte (slobgaten, stelplaten) waar staal op beton of op bestaande bouw aansluit." },
-        { hat: "Ondernemer", action: "Een onnodige tolerantie van ±0,1 mm op een tekening maakt een onderdeel makkelijk 3× duurder zonder dat de klant er iets aan heeft." }
+        { hat: "Vakman", action: "Controleer altijd of je rolmaat-lipje niet krom is en meet grote lengtes vanaf één vast nulpunt." },
+        { hat: "Engineer", action: "Zet op elke tekening alleen krappe toleranties op echte pasvlakken — nooit 'voor de zekerheid' overal." }
       ]
     },
     {
-      id: "L7",
-      day: "Dag 7 · 14:00",
-      phase: "Fase 3 — De Engineer",
-      role: "De Maker → Engineer",
+      id: "N7",
+      level: "Niveau 7",
+      phase: "Beweging, Energie & Trillingen (Dynamica)",
+      role: "Vakman → Engineer",
       stam: ["S7"],
+      dependsOn: "Niveau 3 (Stijfheid) & Niveau 6 (Verspanen)",
       image: "assets/pet3-engineer.jpg",
-      imageCaption: "Alles in het universum heeft een eigen trillingsritme. Duw je in dat ritme mee, dan explodeert de beweging.",
-      title: "Energie & Trillingen: Waarom Een Freesbank Gaat Gillen",
-      subtitle: "Wat hebben een schommel, een gillende CNC-frees en dreunende voetstappen met elkaar gemeen?",
-      story: "Op de CNC-freesbank bewerk je een dunwandige stalen flens. Zodra de frees het staal raakt, begint de hele machine oorverdovend te gillen en ontstaan er lelijke golven op het metaal (*chatter*). De operator draait alleen de snelheid waarmee de tafel beweegt (voeding) omlaag — maar het gegil blijft en de dure frees breekt.",
-      labId: "vibration",
-      labTitle: "Interactieve Animatie — Eigenfrequentie & Chatter",
-      labInstruction: "Schuif het toerental richting de rode eigenfrequentie en zie de trilling exploderen. Verhoog daarna de stijfheid (kortere frees / betere klem)!",
-      conjectureQuestion: "De freesbank gilt en trilt (resonantie / chatter). Wat is de meest effectieve manier om dit direct bij de bron op te lossen?",
+      imageCaption: "Elke frees, as en balk heeft een eigen trillingsritme. Raak je dat ritme, dan ontstaat verwoestende resonantie.",
+      title: "Dynamica & Trillingen: Waarom Een Freesbank Gaat Gillen",
+      subtitle: "Waar blijft het vermogen van een elektromotor tijdens frezen — en hoe stop je chatter in 10 seconden?",
+      story: "Tijdens het CNC-frezen van een dunne stalen flens begint de machine oorverdovend te gillen en ontstaan er golven op het metaal (chatter). De operator draait alleen de tafel-snelheid (voeding) omlaag, maar het gegil blijft en de dure frees breekt.",
+      conjectureQuestion: "De freesbank gilt en trilt heftig (chatter). Wat lost de oorzaak bij de bron op?",
       options: [
-        { id: "a", text: "Het toerental precies gelijk houden maar langzamer door het staal schuiven.", correct: false },
+        { id: "a", text: "Toerental gelijk houden maar langzamer door het staal bewegen.", correct: false },
         { id: "b", text: "De opstelling stijver maken (kortere frees, werkstuk beter klemmen) of het toerental uit de resonantie-zone halen.", correct: true },
-        { id: "c", text: "Meer koelolie spuiten zodat het metaal gladder wordt.", correct: false }
+        { id: "c", text: "Gewoon harder drukken zodat hij stopt met trillen.", correct: false }
       ],
-      explanationPlain: "Denk aan een kind op een schommel: als je elke keer op exact het juiste ritme (de **eigenfrequentie**) een klein duwtje geeft, gaat de schommel enorm hoog. Precies dat gebeurt als de tanden van een frees op het eigen trillingsritme van een slank werkstuk slaan. Alleen langzamer voeden lost het ritme niet op! Maak je de opspanning stijver (kortere frees, extra steunblok), dan verschuift het ritme omhoog en sterft de trilling direct uit.",
+      labId: "vibration",
+      labTitle: "Interactieve Resonantie & Chatter Simulator",
+      labInstruction: "Schuif het toerental op de rode piek (50 Hz = gillen!). Klik daarna op 'Korte stijve frees' en zie de trilling direct verdwijnen.",
+      assumptions: "Enkelvoudig massa-veer-demper model rond eerste eigenfrequentie f₀.",
+      handCalc: "Stijfheid van een uitkragende frees schaalt met 1 / L³: een frees 20% korter inspannen maakt hem (1/0,8)³ = 1,95× bijna 2× stijver!",
+      explanationPlain: "Net als een schommel heeft elk stuk staal een eigen ritme (**eigenfrequentie f₀**). Slaan de tanden van je frees in exact dat ritme, dan bouwt de trilling zichzelf op (**resonantie / chatter**). Langzamer voeden verandert dat ritme niet! Span je de frees korter in of ondersteun je het werkstuk, dan schiet de stijfheid `k` omhoog en verdwijnt de resonantie direct. En waar blijft de motor-energie? ~75% wordt **warmte** in de spaan!",
       explanationTable: {
-        headers: ["Situatie", "Wat trilt er?", "Oplossing vanuit fysica (f₀)"],
+        headers: ["Ingreep", "Effect op eigenfrequentie f₀", "Resultaat"],
         rows: [
-          ["CNC-chatter", "Lange frees of dunne wand", "Kortere gereedschapshouder, werkstuk ondersteunen, toerental aanpassen"],
-          ["Scheepsschroef / motor", "Aandrijfas of fundatie", "Rubberen trillingsdempers, toerental buiten resonantie"],
-          ["Contactgeluid vloer", "Harde vloer + draagbalk", "Zwevende dekvloer (massa-veer-massa ontkoppeling)"]
+          ["Frees korter inspannen", "Stijfheid k schiet omhoog → f₀ omhoog", "Chatter stopt direct"],
+          ["Werkstuk extra klemmen", "Stijfheid k omhoog + meer demping", "Strak oppervlak"],
+          ["Alleen voeding verlagen", "Ritme verandert niet", "Frees wrijft, wordt heet en breekt"]
         ]
       },
-      mathTitle: "De simpele wiskunde (Engineer-pet)",
-      mathBody: "De eigenfrequentie van elk trillend object:\n\n`f₀ = (1 / 2π) × √(stijfheid k / massa m)`\n\nHogere stijfheid (`k`) → hogere eigenfrequentie → veel minder last van trillingen! En waar blijft de motor-energie bij frezen? Ongeveer **75% wordt warmte** die met de hete spaan mee moet vliegen.",
+      mathTitle: "Vermogen & Eigenfrequentie (Engineer-pet)",
+      mathBody: "• Vermogen: `P = Kracht × Snelheid` (in Watt)\n• Eigenfrequentie: `f₀ = (1 / 2π) · √(k / m)`",
+      selfDo: {
+        question: "Zelf doen: Een lange frees steekt 80 mm uit de houder en trilt enorm. Je spant hem 2× zo kort in (40 mm). Hoeveel keer STIJVER wordt die frees?",
+        options: [
+          { id: "a", text: "2× stijver", correct: false },
+          { id: "b", text: "8× stijver (2³ = 8!)", correct: true },
+          { id: "c", text: "4× stijver", correct: false }
+        ],
+        hint: "Een uitkragende frees buigt net als een balk uit Niveau 3: lengte zit tot de derde macht!",
+        answer: "8× stijver! Korter inspannen is de gratis superkracht van elke verspaner."
+      },
+      moneyQuestion: "Geldvraag (S3): Hoe herken je aan de kleur van stalen spanen of je geld aan het verbranden bent?",
+      moneyAnswer: "Blauwe/paarse spanen bij hoog rendement betekenen dat de warmte mooi met de spaan wegvliegt; een gloeiend rood gereedschap of gillend geluid betekent dure gereedschapsslijtage en afkeur.",
+      notValidWhen: "Stijver maken werkt NIET tegen contactgeluid door een gebouwvloer — daar wil je juist het omgekeerde: een zachte veer (ontkoppeling) zodat trilling niet doordreunt!",
+      safetyNote: "Draaiende verspaningsmachines (draaibank/freesbank) grijpen losse mouwen, ringen en handschoenen. Draag NOOIT handschoenen bij draaiende spillen!",
+      realWorldTest: "Houd een liniaal op de rand van een tafel en pluk eraan. Schuif hem steeds korter op tafel en luister: de toon (eigenfrequentie f₀) schiet omhoog!",
+      companyImpact: { cash: 1500, reputation: 8 },
       hats: [
-        { hat: "Maker", action: "Span gereedschap altijd zo kort mogelijk in. Een 2× langere frees is maar liefst 8× slapper (wéér die derde macht van S2!)." },
-        { hat: "Engineer", action: "Geluid en trillingen los je op door stijfheid te verhogen óf het pad fysiek te onderbreken met een veer/demper." },
-        { hat: "Productieleider", action: "Chatter vreet dure hardmetalen frezen en veroorzaakt afkeur. Goede opspanmallen verdienen zichzelf in weken terug." }
+        { hat: "Vakman", action: "Span gereedschap altijd zo kort mogelijk in en ondersteun dunne delen strak." },
+        { hat: "Productieleider", action: "Chatter kost dure hardmetalen frezen én nabewerkingstijd." }
       ]
     },
     {
-      id: "L8",
-      day: "Dag 8 · 10:00",
-      phase: "Fase 3 & 5 — Scheepsbouw & Bouwfysica",
+      id: "N8",
+      level: "Niveau 8",
+      phase: "Doorstroming, Bottleneck & Leidinggeven",
+      role: "Productieleider",
+      stam: ["S3"],
+      dependsOn: "Niveau 0 t/m 7 (De hele hal)",
+      image: "assets/pet2-productieleider.jpg",
+      imageCaption: "Druk bezig zijn ≠ geld verdienen. De traagste schakel in de hal bepaalt je hele maandomzet.",
+      title: "Bottleneck & Doorstroming: Waarom 100% Bezetting Geld Kost",
+      subtitle: "De laser draait 60%, de lassers 100% (3 weken achterstand). Levert een 2× snellere laser geld op?",
+      story: "Je wordt productieleider. De lasafdeling zit 3 weken vol achterstand; de lasersnijder staat 40% van de dag stil. Een verkoper biedt een 2× snellere laser aan voor € 350.000. Ondertussen staan de lassers elke dag 45 minuten te zoeken naar tekeningen en losse onderdelen.",
+      conjectureQuestion: "Wat levert een 2× snellere lasersnijder van € 350.000 op voor je maandomzet zolang de lasafdeling de bottleneck blijft?",
+      options: [
+        { id: "a", text: "Ongeveer 40% meer omzet omdat het begin van de hal sneller gaat.", correct: false },
+        { id: "b", text: "€ 0 extra omzet — het stapelt alleen maar meer onafgemaakt staal op voor de lassers.", correct: true },
+        { id: "c", text: "Minder achterstand bij de lassers.", correct: false }
+      ],
+      labId: "factory",
+      labTitle: "Interactieve Hal-Flow & Cashflow Simulator",
+      labInstruction: "Zet de Laser op 12/dag terwijl Lassers op 4/dag staan: zie de oranje WIP-stapel exploderen terwijl omzet op 4/dag blijft! Verhoog daarna de Lassers.",
+      assumptions: "Lineaire productieketen Laser → Lassers → Klant. Bottleneck bepaalt throughput = min(Laser, Lassers).",
+      handCalc: "45 min/dag zoeken × 4 lassers = 3 verloren bottleneck-uren/dag. Bij € 200 toegevoegde waarde/uur kost dat € 600/dag = € 12.000/maand aan gemiste omzet!",
+      explanationPlain: "Volgens de **Theory of Constraints** (Goldratt) bepaalt alleen de flessenhals (**bottleneck**) hoeveel producten de deur uitrijden. Een uur winst op een niet-bottleneck is een illusie. Een uur winst OP de bottleneck (lassers ontzorgen met klare bouwpakketten en goede tekeningen) levert direct extra omzet en winst op!",
+      explanationTable: {
+        headers: ["Actie op de vloer", "Investering", "Effect op omzet"],
+        rows: [
+          ["2× snellere laser kopen (geen bottleneck)", "€ 350.000", "€ 0 (alleen extra WIP-rommel)"],
+          ["1 hulpkracht zet pakketten klaar voor lassers", "€ 3.500/mnd", "+15% tot +25% directe omzet!"],
+          ["Tekenfouten vóór de hal eruit halen", "€ 0 (discipline)", "Geen stilstand op de bottleneck"]
+        ]
+      },
+      mathTitle: "Theory of Constraints (Productieleider-pet)",
+      mathBody: "`Hal-output = min(Capaciteit stap 1, stap 2, ..., stap N)`\n\nBescherm, ontlast en vergroot ALTIJD eerst de bottleneck.",
+      selfDo: {
+        question: "Zelf doen: Je hebt € 5.000 budget voor deze maand. De lasafdeling is de bottleneck. Waar geef je die € 5.000 aan uit?",
+        options: [
+          { id: "a", text: "Een snellere zaagmachine (zaag draait maar 50% bezet).", correct: false },
+          { id: "b", text: "Slimme lasmallen, extra klemmen en voorbereide materiaalrekken direct naast de lassers.", correct: true },
+          { id: "c", text: "Een nieuwe lik verf voor de kantine.", correct: false }
+        ],
+        hint: "Welke optie verhoogt het aantal gelaste frames per dag bij de lassers?",
+        answer: "Lasmallen, klemmen en voorbereide rekken naast de lassers — elke minuut die een lasser niet zoekt of meet, wordt directe omzet."
+      },
+      moneyQuestion: "Geldvraag (S3): Waarom maakt te veel voorraad (WIP) tussen afdelingen je levertijd langer én je kwaliteit slechter?",
+      moneyAnswer: "Als de laser 50 foute platen snijdt die 2 weken op een stapel liggen voordat een lasser het merkt, heb je 50× afkeur in plaats van 1×!",
+      notValidWhen: "Zodra de lasafdeling sneller wordt dan de laser of de zetterij, VERSCHUIFT de bottleneck naar die andere afdeling — dan moet je opnieuw meten!",
+      safetyNote: "Zet nooit druk op mensen op de bottleneck om 'sneller te werken ten koste van veiligheid'. Sneller werken komt uit beter voorbereiden, niet uit haasten.",
+      realWorldTest: "Let bij het koken vanavond op wat de bottleneck is (bijv. één pan of het snijwerk) en merk hoe nutteloos het is om andere stappen extra snel af te hebben.",
+      companyImpact: { cash: 4500, reputation: 12 },
+      hats: [
+        { hat: "Productieleider", action: "Laat je bottleneck nooit wachten op materiaal, tekeningen of kraan." },
+        { hat: "Directeur", action: "Beoordeel elke investering op één vraag: vergroot dit de bottleneck van mijn hele bedrijf?" }
+      ]
+    },
+    {
+      id: "N9",
+      level: "Niveau 9",
+      phase: "Geld, Cashflow, Offertes & Contracten",
+      role: "Ondernemer → Directeur",
+      stam: ["S3"],
+      dependsOn: "Niveau 8 (Doorstroming)",
+      image: "assets/pet5-ondernemer.jpg",
+      imageCaption: "Winst is een mening op papier. Cash op de bank is een feit — en bepaalt of je vrijdag de lonen kunt betalen.",
+      title: "Kostprijs, Winst vs. Cashflow & De Idiot Index",
+      subtitle: "Hoe een groeiend bedrijf met € 200.000 winst op papier tóch failliet gaat.",
+      story: "Je omzet verdubbelt! Op papier maak je € 200.000 winst. Maar je staalleverancier eist betaling binnen 14 dagen, je mensen willen elke maand salaris, en je grote nieuwe klant betaalt pas 90 dagen na oplevering. Vrijdag staat de bankrekening op −€ 45.000.",
+      conjectureQuestion: "Kan een bedrijf dat € 200.000 echte winst maakt op papier tóch failliet gaan?",
+      options: [
+        { id: "a", text: "Nee, als je meer verdient dan je uitgeeft heb je altijd genoeg geld.", correct: false },
+        { id: "b", text: "Ja — door het timing-verschil (werkkapitaal): je betaalt staal en lonen maanden vóórdat je klant betaalt.", correct: true },
+        { id: "c", text: "Alleen als je boekhouder een rekenfout maakt.", correct: false }
+      ],
+      labId: "factory",
+      labTitle: "Interactieve Cashflow-Klok — Speel met Betaaltermijn",
+      labInstruction: "Schuif 'Klant betaalt na' van 90 dagen terug naar 30 of 15 dagen (of aanbetaling!) en kijk naar de rode Cash-lijn in de grafiek rechts.",
+      assumptions: "Groeiend bedrijf met constante 14-dagen inkooptermijn en maandelijkse loonkosten.",
+      handCalc: "Maandkosten = € 60.000 (€ 2.000/dag). Bij 90 dagen wachten op klant vs. 15 dagen zelf betalen = 75 dagen gat → € 150.000 werkkapitaal nodig op je rekening!",
+      explanationPlain: "**Winst** tel je zodra de factuur de deur uit is. **Cash** is wat er vandaag op je bank staat. Groeien vreet cash, omdat je steeds grotere partijen staal en uren moet voorschieten. De oplossing van elke slimme ondernemer: vraag **termijnbetalingen** (bijv. 30% bij opdracht, 40% bij halffabricaat, 30% bij levering) zodat de klant zijn eigen staal financiert!",
+      explanationTable: {
+        headers: ["Financieel begrip", "Betekenis", "Ondernemers-actie"],
+        rows: [
+          ["Winst", "Facturen minus kosten (papier)", "Check altijd óók de cashflow-prognose"],
+          ["Cashflow", "Echt geld in en uit op de bank", "Werk met 30/40/30 aanbetalingen bij grote projecten"],
+          ["Idiot Index", "Eindprijs / Ruwe grondstofprijs", "Hoog getal? Zoek waar verspilling of precisie zit"]
+        ]
+      },
+      mathTitle: "Kostprijs & Idiot Index (Ondernemer-pet)",
+      mathBody: "• `Kostprijs = Materiaal + (Uren × Uurtarief incl. overhead) + Uitbesteding + Risico`\n• `Idiot Index = Verkoopprijs / Grondstofkosten`",
+      selfDo: {
+        question: "Zelf doen: Een grote klant biedt een droomorder aan van € 200.000 (waarvan € 80.000 ruw staal), maar eist: '100% betalen 90 dagen na oplevering.' Je hebt € 35.000 op de bank. Wat doe je?",
+        options: [
+          { id: "a", text: "Direct tekenen! Zo'n grote order laat je niet lopen.", correct: false },
+          { id: "b", text: "Onderhandelen over 40% aanbetaling bij opdracht (dekt het staal!) — en weigeren als hij dat niet wil.", correct: true },
+          { id: "c", text: "Tekenen en hopen dat de staalleverancier wel 4 maanden wil wachten.", correct: false }
+        ],
+        hint: "Je hebt € 35.000 op de bank, maar moet binnen 14 dagen € 80.000 aan staal betalen plus lonen...",
+        answer: "Aanbetaling eisen of weigeren! Een 'droomorder' zonder aanbetaling is de nummer-1 oorzaak van faillissement bij groeiende maakbedrijven."
+      },
+      moneyQuestion: "Geldvraag (S3): Wat is de Idiot Index van een frame met € 240 aan ruw staal dat je verkoopt voor € 2.400 — en is dat automatisch slecht?",
+      moneyAnswer: "Idiot Index = 2.400 / 240 = 10. Niet automatisch slecht: als het enkelstuks met krappe CNC-passingen is, is het gerechtvaardigd. Als het komt door herstelwerk en zoeken, is het pure verspilling!",
+      notValidWhen: "Aanbetalingen vragen lukt minder makkelijk bij standaard consumentenproducten uit voorraad — daar moet je voorraad-omloopsnelheid razendsnel houden.",
+      safetyNote: "Laat grote aannemingscontracten (boeteclausules, aansprakelijkheid) altijd juridisch controleren; één onbeperkte gevolgschade-clausule kan een heel bedrijf wegvagen.",
+      realWorldTest: "Maak op één vel papier een schatting van wat er deze maand op je eigen rekening binnenkomt én op welke exacte datum de grote rekeningen eraf gaan (cash-timing!).",
+      companyImpact: { cash: 6000, reputation: 10 },
+      hats: [
+        { hat: "Ondernemer", action: "Verkoop nooit op '100% achteraf' bij groot maatwerk; laat de klant het materiaal voorfinancieren." },
+        { hat: "Directeur", action: "Kijk elke maandag naar je 13-weken cashflow-overzicht, niet alleen naar je jaarrekening." }
+      ]
+    },
+    {
+      id: "N10",
+      level: "Niveau 10",
+      phase: "Scheepsbouw, Bouwfysica & Vloeistoffen",
       role: "Engineer → Ondernemer",
       stam: ["S8"],
+      dependsOn: "Niveau 2 (Zwaartepunt) & Niveau 5 (Warmte)",
       image: "assets/pet5-ondernemer.jpg",
-      imageCaption: "Dezelfde natuurwetten van vloeistoffen en gassen gelden op de scheepswerf én op de bouwplaats.",
-      title: "Water, Schepen & Condens: Onzichtbare Krachten",
-      subtitle: "Waarom een halfvolle tank een schip laat kapseizen — en één kiertje in een dak houtrot veroorzaakt.",
-      story: "Je bedrijf groeit en krijgt twee nieuwe opdrachten: een stalen werkschip met een brede ballasttank én een geïsoleerde bedrijfshal. Op de werf wil men een brede tank half vullen met water om het schip iets dieper te leggen. In de bouw wil de aannemer de dampremmende folie voor het gemak aan de koude buitenkant van de isolatie plakken.",
-      labId: "fluids",
-      labTitle: "Interactieve Animatie — Halfvolle Scheepstank (Vrij Oppervlak)",
-      labInstruction: "Kantel het schip met de schuif. Schakel daarna het middenschot in de tank AAN en zie hoe het kantelgevaar 8× kleiner wordt!",
-      conjectureQuestion: "Waarom is een brede, HALFVOLLE watertank onderin een schip veel gevaarlijker voor de stabiliteit dan een volledig gevulde tank?",
+      imageCaption: "Dezelfde natuurwetten (S1–S8) gelden in de staalhal, op de scheepswerf én op de bouwplaats.",
+      title: "Vloeistoffen & Gassen: Kapseizen (b³) & Condens in Gebouwen",
+      subtitle: "Waarom een halfvolle scheepstank 8× veiliger wordt door één schot — en waarom verkeerde folie een dak laat rotten.",
+      story: "Je bedrijf bouwt nu ook scheepssecties en bedrijfshallen. Op de werf wil iemand een brede ballasttank half vullen met water. Op de bouwplaats wil een onderaannemer de dampremmende folie aan de koude buitenkant van de dakisolatie plakken.",
+      conjectureQuestion: "Waarom is een brede, HALFVOLLE watertank onderin een schip gevaarlijker voor de stabiliteit dan een volledig gevulde tank?",
       options: [
-        { id: "a", text: "Omdat een halfvolle tank lichter is.", correct: false },
-        { id: "b", text: "Omdat het losse water bij de kleinste golf direct naar de lage kant klotst en het schip verder omver duwt.", correct: true },
-        { id: "c", text: "Omdat er lucht in de tank zit die het schip omhoog drukt.", correct: false }
+        { id: "a", text: "Omdat een halfvolle tank minder weegt.", correct: false },
+        { id: "b", text: "Omdat het vrije water bij de kleinste golf naar de lage kant klotst en het schip verder omver duwt.", correct: true },
+        { id: "c", text: "Omdat water in een volle tank niet kan bevriezen.", correct: false }
       ],
-      explanationPlain: "In een volle tank kan water niet bewegen: het gedraagt zich als een vast blok. In een halfvolle brede tank klotst het water zodra het schip iets scheef gaat razendsnel naar de lage zijde (**Free Surface Effect**). Daardoor verschuift het zwaartepunt naar de gevaarlijke kant en verliest het schip zijn oprichtend vermogen. Plaats je één simpel middenschot in de lengte van de tank? Dan halveert de breedte en wordt het slinger-effect maar liefst **8× kleiner**! En bij een geïsoleerde gevel: warme binnenlucht zit vol waterdamp. Zit de damprem aan de koude buitenkant, dan koelt de warme damp af tegen de koude folie en ontstaat er condens (water!) midden in je isolatie.",
+      labId: "fluids",
+      labTitle: "Interactieve Scheepsstabiliteit — Vrij Vloeistofoppervlak",
+      labInstruction: "Kantel het schip met de schuif. Schakel daarna 'Met middenschot' AAN en zie hoe het water niet meer naar één kant kan stromen!",
+      assumptions: "Dwarsdoorsnede rechthoekige tank; vrij-oppervlak-effect schaalt met L · b³ / 12.",
+      handCalc: "Handberekening: Breedte b = 4 m → 4³ = 64. Met 1 middenschot krijg je twee tanks van b = 2 m → 2 × (2³) = 16. Verlies daalt van 64 naar 16 = 4× kleiner (per halve breedte b³ = 1/8)!",
+      explanationPlain: "Los water in een brede tank gedraagt zich als een zware bal die bij elke golf naar de laagste hoek rolt (**Free Surface Effect**). Eén simpel middenschot halveert de breedte `b` — en omdat breedte tot de 3e macht telt, reduceer je het kantel-effect drastisch! Bij gebouwen werkt vocht via drukverschil: warme binnenlucht bevat veel waterdamp die naar koud buiten wil. Zit de damprem aan de koude buitenkant, dan condenseert de damp *in* je isolatie.",
       explanationTable: {
-        headers: ["Domein", "Het gevaar", "De first-principles oplossing"],
+        headers: ["Domein", "Valkuil", "First-Principles Oplossing"],
         rows: [
-          ["Scheepsbouw", "Vrij vloeistofoppervlak (halfvolle brede tank)", "Tank vol of leeg houden, óf langsschotten plaatsen (breedte³!)"],
-          ["Bouwfysica", "Warme binnenlucht condenseert in koude schil", "Damprem altijd aan de WARME zijde + luchtdicht afplakken"]
+          ["Scheepsbouw", "Brede halfvolle tank", "Vol/leeg houden of langsschotten plaatsen (b³)"],
+          ["Bouwfysica", "Damprem aan koude buitenzijde", "Damprem + luchtdichtheid ALTIJD aan de WARME zijde"]
         ]
       },
-      mathTitle: "De simpele wiskunde (Engineer-pet)",
-      mathBody: "• **Opwaartse kracht (Archimedes):** `F = ρ × g × Volume` (1 m³ verplaatst water tilt 1.000 kg)\n• **Vrij oppervlak effect:** schaalt met `breedte³`! Breedte halveren met 1 schot → `(1/2)³ = 1/8` (8× veiliger!).",
+      mathTitle: "Archimedes & Vrij Oppervlak (Engineer-pet)",
+      mathBody: "• Drijfvermogen: `F_A = ρ · g · V` (1 m³ zoet water tilt 1.000 kg)\n• Stabiliteitsverlies door klotsen: evenredig met `breedte³`.",
+      selfDo: {
+        question: "Zelf doen (Bouwfysica): In een verwarmde Nederlandse bedrijfshal (binnen 20 °C, buiten 0 °C) plaats je isolatie tegen het dak. Aan welke kant moet de dampremmende folie?",
+        options: [
+          { id: "a", text: "Aan de koude buitenkant tegen de regen.", correct: false },
+          { id: "b", text: "Aan de WARME binnenkant (en luchtdicht afgetapet!), zodat vochtige binnenlucht de koude zone niet bereikt.", correct: true },
+          { id: "c", text: "Maakt niet uit, zolang het dik genoeg is.", correct: false }
+        ],
+        hint: "Waar komt de warme, vochtige lucht vandaan, en waar koelt hij af tot condens?",
+        answer: "Aan de WARME binnenkant! Alleen zo voorkom je dat warme vochtige lucht condenseert midden in je isolatie."
+      },
+      moneyQuestion: "Geldvraag (S3): Hoe duur is één simpel stalen middenschot tijdens de bouw van een schip vs. het oplossen van een kapseis-risico na tewaterlating?",
+      moneyAnswer: "Tijdens de bouw kost één schot € 800 aan plaat en laswerk; achteraf in een gesloten romp slijpen en lassen kost al snel € 25.000+ en dokkosten!",
+      notValidWhen: "De Nederlandse regel 'damprem binnen' draait OM in extreem hete, vochtige tropische klimaten met zware airco binnen (daar is buiten warm/vochtig en binnen koud!).",
+      safetyNote: "Scheepsstabiliteit (GM, GZ-krommen) en bouwfysische vochtberekeningen voor echte projecten moeten altijd door een bevoegd scheepsbouwkundige / bouwfysicus worden getoetst.",
+      realWorldTest: "Loop door de kamer met een brede platte schaal halfvol water (klotst direct over de rand!) vs. een smal hoog glas (blijft rustig). Dat is b³!",
+      companyImpact: { cash: 3500, reputation: 12 },
       hats: [
-        { hat: "Engineer", action: "Check bij elk schip op vrije vloeistofoppervlakken en bij elk gebouw op damprem + luchtdichtheid aan de warme zijde." },
-        { hat: "Ondernemer", action: "Kennis van S1–S8 maakt dat je moeiteloos schakelt tussen maakindustrie, scheepsbouw en bouw — daar zit unieke marge." }
+        { hat: "Engineer", action: "Check op elk schip de tankbreedtes en in elk gebouw aan welke kant de warmte en damp zitten." },
+        { hat: "Ondernemer", action: "Dezelfde 8 stamwetten laten je schakelen tussen staalbouw, scheepsbouw en bouw." }
       ]
     },
     {
-      id: "L9",
-      day: "Dag 9 · Eindexamen",
-      phase: "Fase 4 & 5 — De Ondernemer",
-      role: "Directeur → Ondernemer",
+      id: "N11",
+      level: "Niveau 11 · EINDPROEF",
+      phase: "Automatisering & Het Hele Bedrijf Leiden",
+      role: "Directeur & Ondernemer",
       stam: ["S1", "S2", "S3", "S4", "S6"],
+      dependsOn: "Alle niveaus (N0 t/m N10)",
       image: "assets/pet5-ondernemer.jpg",
-      imageCaption: "Je staat op het bordes boven je eigen hal. Nu komen techniek, mensen en euro's samen in één beslissing.",
-      title: "De Ondernemer: De Verleidelijke Lasrobot",
-      subtitle: "Een verkoper belooft dat een robot van € 220.000 zichzelf in 14 maanden terugverdient. Trap je erin?",
-      story: "Je bedrijf loopt goed. Een robotleverancier legt een glimmende berekening op tafel: een lasrobot van € 220.000 last 3× sneller dan een handlasser en verdient zich terug in 14 maanden. Maar jij kent je eigen hal: je maakt 40 verschillende frames in kleine series van 3 stuks, en het aangeleverde zetwerk wijkt ±2 mm af.",
-      labId: "robot",
-      labTitle: "Interactieve Simulator — De Echte Terugverdientijd (ROI)",
-      labInstruction: "Zet de schuiven op jouw echte hal-situatie (kleine series, maatafwijking ±2 mm, dure mallen) en kijk wat er overblijft van die '14 maanden'.",
-      conjectureQuestion: "Koop je deze lasrobot van € 220.000 nu direct voor jouw hal met 40 verschillende frames in series van 3 stuks en ±2 mm maatafwijking?",
+      imageCaption: "Eindproef: Je staat op het bordes boven je eigen hal. Nu komen techniek, toleranties, mensen en cash samen.",
+      title: "De Verleidelijke Lasrobot & Musks 5-Stappen Algoritme",
+      subtitle: "Een robot van € 220.000 verdient zich volgens de brochure in 14 maanden terug. Trap je erin?",
+      story: "Je bedrijf draait sterk. Een leverancier legt een glimmende offerte op tafel: een lasrobot van € 220.000 last 3× sneller en verdient zich in 14 maanden terug. Maar jij kent je eigen hal: 40 verschillende frames, kleine series van 3 stuks, en het aangeleverde zetwerk wijkt ±2 mm af.",
+      conjectureQuestion: "Koop je deze lasrobot van € 220.000 nu direct voor jouw hal met series van 3 stuks en ±2 mm afwijking?",
       options: [
-        { id: "a", text: "Ja! 3× sneller lassen betekent direct 3× meer capaciteit op mijn bottleneck.", correct: false },
-        { id: "b", text: "Nee! Een blinde robot kan niet omgaan met ±2 mm afwijking en bij series van 3 stuks ben je langer bezig met programmeren en mallen dan met lassen.", correct: true },
-        { id: "c", text: "Alleen als ik er direct twee koop voor extra korting.", correct: false }
+        { id: "a", text: "Ja! 3× sneller lassen op mijn bottleneck is een no-brainer.", correct: false },
+        { id: "b", text: "Nee! Een blinde robot faalt bij ±2 mm afwijking en staat bij series van 3 stuks vooral stil voor programmeren en dure mallen.", correct: true },
+        { id: "c", text: "Ja, zolang de bank het financiert.", correct: false }
       ],
-      explanationPlain: "Een handlasser ziet direct dat een spleet 2 mm breder is en past zijn handbeweging aan. Een lasrobot last blind op coördinaten — bij ±2 mm afwijking (`S6`) last hij dwars naast de naad! Bovendien kosten 40 verschillende nauwkeurige opspanmallen al snel € 60.000+ en staat de robot bij series van 3 stuks 70% van de dag stil voor programmeren en omstellen (`S3`). Volg altijd **Musks 5-stappen algoritme**: (1) Maak eisen minder dom, (2) Schrap onderdelen/lassen, (3) Vereenvoudig en standaardiseer, (4) Versnel, (5) Automatiseer **pas als allerlaatste**!",
+      labId: "robot",
+      labTitle: "Interactieve Lasrobot ROI-Simulator (Brochure vs. Realiteit)",
+      labInstruction: "Zet seriegrootte op 3 en maatafwijking op ±2,0 mm. Kijk hoe 14 maanden verandert in 6+ jaar! Schuif daarna naar series van 30 en ±0,4 mm.",
+      assumptions: "Investering € 220.000, brochure-ROI 14 mnd bij 100% repeterend werk zonder omstel- of pasvormproblemen.",
+      handCalc: "Series van 3 stuks → ~60% omstel/programmeer-verlies; ±2 mm afwijking → naadzoeken/herstel + mallen → echte terugverdientijd schiet van 14 mnd naar > 75 mnd!",
+      explanationPlain: "Automatisering van een rommelig proces maakt alleen maar sneller afkeur! Een handlasser corrigeert ±2 mm met zijn oog; een robot last er blind naast (`S6`). Volg altijd **Musks 5-stappen algoritme**: (1) Maak de eisen minder dom, (2) Schrap onderdelen/lassen, (3) Vereenvoudig & standaardiseer, (4) Versnel de flow, (5) Automatiseer **pas als allerlaatste**!",
       explanationTable: {
-        headers: ["Wat de verkoper rekent", "Wat er in jouw hal echt gebeurt", "Stam"],
+        headers: ["Musks 5 Stappen", "Wat doe jij in jouw hal?", "Stam"],
         rows: [
-          ["Robot last 8 uur/dag continu", "Bij series van 3 stuks staat hij 60% stil (omstellen/programmeren)", "S3"],
-          ["Geen extra voorwerk nodig", "Zetwerk van ±2 mm moet eerst naar ±0,3 mm + dure mallen", "S6"],
-          ["Terugverdientijd: 14 maanden", "Werkelijke terugverdientijd: 5 tot 9 jaar (cashflow-val!)", "S3"]
+          ["1. Eisen bevragen", "Zijn alle 40 varianten en krappe toleranties echt nodig?", "S3, S6"],
+          ["2. Schrappen", "Kunnen we 2 gezette platen 1 deel maken (minder lassen)?", "S4"],
+          ["3. Vereenvoudigen", "Standaardiseer onderdelen → series van 3 naar 25 stuks", "S3"],
+          ["4. Versnellen", "Goede hand-opspanmallen en strak voorwerk (±0,4 mm)", "S6"],
+          ["5. Automatiseren", "PAS NU de lasrobot kopen — nu verdient hij zich écht terug!", "S3"]
         ]
       },
-      mathTitle: "De Ondernemers-regel (S1–S8 samen)",
-      mathBody: "Echte automatisering werkt pas wanneer:\n`Stabiele toleranties (S6)` + `Standaardisatie / grotere series (S3)` + `Laskrimp onder controle (S4)`.\nAutomatiseren van een rommelig proces maakt alleen maar sneller afkeur!",
+      mathTitle: "Ondernemers-formule voor automatisering",
+      mathBody: "Rendabele robot = `Grote/gestandaardiseerde series (S3)` + `Strakke toleranties (S6)` + `Laskrimp onder controle (S4)`.",
+      selfDo: {
+        question: "Eindvraag: Wat is de allerbelangrijkste stap VOORDAT je ooit één euro investeert in een robot of dure machine?",
+        options: [
+          { id: "a", text: "De goedkoopste offerte kiezen bij 3 leveranciers.", correct: false },
+          { id: "b", text: "Eerst het proces vereenvoudigen, standaardiseren en de maatvastheid (±mm) onder controle krijgen op de bottleneck.", correct: true },
+          { id: "c", text: "Direct personeel ontslaan om kosten te besparen.", correct: false }
+        ],
+        hint: "Denk aan Musks 5-stappen algoritme: op welke plek staat 'Automatiseren'?",
+        answer: "Eerst schrappen, vereenvoudigen, standaardiseren en toleranties op orde brengen. Automatisering is altijd stap 5, nooit stap 1!"
+      },
+      moneyQuestion: "Geldvraag (S3): Als je € 220.000 bespaart door de robot 1 jaar uit te stellen en eerst € 25.000 in mallen + standaardisatie steekt, wat gebeurt er met je cash en risico?",
+      moneyAnswer: "Je houdt € 195.000 cash op de bank (geen banklening!), je lassers produceren direct 30–40% meer en over een jaar koop je die robot uit eigen winst op een stabiel proces.",
+      notValidWhen: "Als je vanaf dag 1 een langlopend contract hebt voor 10.000 identieke, lasergesneden onderdelen (grote serie, strakke tolerantie), dan kan automatiseren wél direct rendabel zijn.",
+      safetyNote: "Industriële lasrobots moeten voldoen aan de Machinerichtlijn (CE), lichtschermen/hekwerken en veiligheidskeuringen — kom nooit in een actieve robotcel.",
+      realWorldTest: "Kies één terugkerende taak in je eigen werk of week: schrap eerst 1 onnodige stap en vereenvoudig hem voordat je er een tool of app voor koopt.",
+      companyImpact: { cash: 15000, reputation: 20 },
       hats: [
-        { hat: "Maker", action: "Verbeter eerst de pasvorm (snijden/zetten) en bouw slimme hand-opspanmallen die elke lasser 40% sneller maken." },
-        { hat: "Productieleider", action: "Standaardiseer onderdelen over meerdere producten heen zodat seriegroottes stijgen." },
-        { hat: "Directeur & Ondernemer", action: "Houd je € 220.000 op zak, verhoog eerst de marge zonder schulden, en automatiseer pas het stabiele, repeterende werk." }
+        { hat: "Directeur", action: "Verdedig je cash en zeg 'nee' tegen glimmende brochures die niet kloppen met je eigen hal." },
+        { hat: "Ondernemer", action: "Jij beheerst nu de 8 fundamenten (S1–S8) van werkvloer tot directiekamer. Nu begint het echte bouwen!" }
       ]
     }
   ],
 
   stam: [
-    { id: "S1", title: "Evenwicht & Krachtenleer", plain: "Waarom dingen blijven staan of omvallen, en hoe krachten zich splitsen (hefboom, hijsen).", chapterId: "L1" },
-    { id: "S2", title: "Spanning, Stijfheid & Stabiliteit", plain: "Het verschil tussen doorbuigen (stijfheid) en breken/blijvend vervormen (sterkte).", chapterId: "L2" },
-    { id: "S3", title: "Geld, Schaarste & Systemen", plain: "Cashflow op je bank vs. winst op papier, bottlenecks in de hal en slim investeren.", chapterId: "L3" },
-    { id: "S4", title: "Warmte, Uitzetting & Krimp", plain: "Waarom staal uitzet, plastisch stuikt en na het lassen of stoken hol kromtrekt.", chapterId: "L4" },
-    { id: "S5", title: "Materiaalgedrag & Degradatie", plain: "Wat er in staal gebeurt bij snel afkoelen (scheuren) en waarom twee metalen in water roesten.", chapterId: "L5" },
-    { id: "S6", title: "Variatie, Geometrie & Meten", plain: "Waarom kleine meetfouten en temperatuurverschillen samen ervoor zorgen dat werk niet past.", chapterId: "L6" },
-    { id: "S7", title: "Energie, Beweging & Trillingen", plain: "Waar motor-energie blijft (warmte) en hoe eigenfrequenties machines laten gillen.", chapterId: "L7" },
-    { id: "S8", title: "Vloeistoffen, Gassen & Transport", plain: "Drijven, kapseizen door klotsend water (scheepsbouw) en condensatie in gebouwen.", chapterId: "L8" }
+    { id: "S1", title: "Evenwicht & Krachtenleer", plain: "Waarom dingen blijven staan of omvallen, hefboomwerking en hoe schuine hijskrachten exploderen.", chapterId: "N2" },
+    { id: "S2", title: "Spanning, Stijfheid & Stabiliteit", plain: "Het verschil tussen doorbuigen (stijfheid E·I) en breken/blijvend krom (sterkte Re).", chapterId: "N3" },
+    { id: "S3", title: "Geld, Schaarste & Systemen", plain: "Bottlenecks in de hal, cashflow vs. winst, Idiot Index en slim investeren.", chapterId: "N8" },
+    { id: "S4", title: "Warmte, Uitzetting & Krimp", plain: "Waarom staal uitzet, plastisch stuikt en na het lassen of warmstoken hol kromtrekt.", chapterId: "N5" },
+    { id: "S5", title: "Materiaalgedrag & Degradatie", plain: "Afkoelsnelheid, bros martensiet, waterstofscheuren en corrosie.", chapterId: "N4" },
+    { id: "S6", title: "Variatie, Geometrie & Meten", plain: "Millimeters, gewicht (7.850 kg/m³), tolerantie-opstapeling en temperatuurverschillen.", chapterId: "N6" },
+    { id: "S7", title: "Energie, Beweging & Trillingen", plain: "Waar motor-energie blijft (warmte) en hoe eigenfrequenties machines laten gillen.", chapterId: "N7" },
+    { id: "S8", title: "Vloeistoffen, Gassen & Transport", plain: "Drijven, kapseizen door klotsend water (b³) en condensatie in gebouwen.", chapterId: "N10" }
   ],
 
   glossary: [
-    { term: "Kracht (Newton, N)", stam: "S1", plain: "Een duw of een trek. 1 kg op aarde trekt met ongeveer 10 Newton naar beneden. Houd een pak melk vast: dat is 10 N." },
-    { term: "Moment / Hefboom (Nm)", stam: "S1", plain: "Draaikracht = Kracht × Arm. Een lange koevoet geeft veel draaikracht met weinig spierkracht." },
-    { term: "Zwaartepunt (G)", stam: "S1", plain: "Het balanspunt van een object. Als je iets hijst, draait het altijd tot dit punt recht onder de kraanhaak hangt." },
-    { term: "Stijfheid (E · I)", stam: "S2", plain: "Hoeveel weerstand iets biedt tegen doorbuigen. Hangt bij staal bijna helemaal af van de VORM (hoogte³), niet van duurdere staalsoorten." },
-    { term: "Sterkte / Vloeigrens (Re)", stam: "S2", plain: "De grens waarna staal niet meer terugveert maar blijvend krom blijft staan. S355 is sterker dan S235, maar niet stijver." },
-    { term: "Knik (Euler-knik)", stam: "S2", plain: "Een lange dunne paal waarop je duwt klapt plotseling zijwaarts dubbel (zoals een plastic liniaal), lang voordat het staal zelf bezwijkt." },
-    { term: "Bottleneck (Flessenhals)", stam: "S3", plain: "De traagste schakel in je fabriek. Alleen die plek bepaalt hoeveel geld er per maand binnenkomt." },
+    { term: "Millimeter (mm)", stam: "S6", plain: "De standaard eenheid op elke staaltekening. 1 meter = 1.000 mm. 1 centimeter = 10 mm." },
+    { term: "Dichtheid van staal (7.850 kg/m³)", stam: "S1", plain: "1 m³ massief staal weegt 7.850 kg. Hal-truc: 1 m² plaat van 1 mm dik weegt ≈ 8 kg (precies 7,85 kg)." },
+    { term: "Kracht (Newton, N)", stam: "S1", plain: "Een duw of een trek. 1 kg op aarde trekt met ongeveer 10 Newton (precies 9,81 N) naar beneden." },
+    { term: "Moment / Hefboom (Nm)", stam: "S1", plain: "Draaikracht = Kracht × Arm. Een langere koevoet geeft meer draaikracht met minder spierkracht." },
+    { term: "Stijfheid (E · I)", stam: "S2", plain: "Weerstand tegen doorbuigen. Hangt bij staal bijna helemaal af van de VORM (hoogte³), niet van S235 vs. S355." },
+    { term: "Sterkte / Vloeigrens (Re)", stam: "S2", plain: "De grens waarna staal blijvend krom blijft staan. S355 is sterker dan S235, maar buigt precies even ver door." },
+    { term: "Bottleneck (Flessenhals)", stam: "S3", plain: "De traagste schakel in de hal. Alleen die bepaalt hoeveel omzet er aan het eind uitkomt." },
     { term: "Cashflow vs. Winst", stam: "S3", plain: "Winst is een optelsom van facturen op papier. Cashflow is echt geld op je bankrekening vandaag." },
-    { term: "Idiot Index", stam: "S3", plain: "Verkoopprijs gedeeld door ruwe grondstofprijs. Een zoeklamp om verspilling in ontwerp of productie op te sporen." },
-    { term: "Stuiken (Upsetting)", stam: "S4", plain: "Als roodheet staal wil uitzetten maar koud staal het blokkeert, wordt het hete deel in elkaar gedrukt. Bij afkoelen wordt het korter." },
-    { term: "Martensiet", stam: "S5", plain: "Keiharde maar glasbrosse staalstructuur die ontstaat als sterk staal na het lassen te snel afkoelt." },
-    { term: "Tolerantie-stack-up", stam: "S6", plain: "Het optellen van kleine afwijkingen van losse onderdelen, waardoor het eindproduct toch niet past." },
-    { term: "Eigenfrequentie & Resonantie", stam: "S7", plain: "Het natuurlijke trillingsritme van een object. Duw je in dat ritme mee, dan explodeert de trilling (chatter)." },
-    { term: "Vrij Vloeistofoppervlak", stam: "S8", plain: "Water in een halfvolle scheepstank dat vrij kan klotsen en zo de stabiliteit van een schip onderuit haalt." },
-    { term: "Conjecture & Criticism", stam: "S1", plain: "De methode van Karl Popper & David Deutsch: eerst zelf een gok wagen, dan genadeloos testen tegen de werkelijkheid." }
+    { term: "Idiot Index", stam: "S3", plain: "Verkoopprijs gedeeld door grondstofprijs. Een zoeklamp om verspilling in ontwerp of productie te vinden." },
+    { term: "Stuiken (Upsetting)", stam: "S4", plain: "Roodheet staal wil uitzetten maar koud staal blokkeert het → hete zone wordt ingedrukt en krimpt bij afkoelen korter (HOL)." },
+    { term: "Martensiet", stam: "S5", plain: "Keiharde, glasbrosse staalstructuur door te snel afkoelen na het lassen — groot risico op waterstofscheuren." },
+    { term: "Tolerantie-stack-up", stam: "S6", plain: "Het optellen van kleine afwijkingen van losse delen waardoor de eindmontage toch vastloopt." },
+    { term: "Eigenfrequentie & Chatter", stam: "S7", plain: "Het eigen trillingsritme van een frees of werkstuk. Raak je dat ritme, dan gaat de machine gillen." },
+    { term: "Vrij Vloeistofoppervlak", stam: "S8", plain: "Water in een halfvolle brede tank dat vrij klotst en de stabiliteit van een schip sloopt (schaalt met b³)." }
   ],
 
   seedErrors: [
     {
       id: "err-m0-1",
       date: "2026-12-29",
-      source: "Dag 1 / S1",
+      source: "N2 / S1",
       stam: "S1",
       assumption: "Geen model voor waarom kettingkracht stijgt bij een vlakkere hijshoek.",
-      reality: "Verticale kracht blijft 500 kg per ketting, maar een vlakke ketting trekt enorm zijwaarts mee → totale trekkracht explodeert.",
-      model: "Vlakkere hijshoek = enorme schuine trek- en knijpkracht, terwijl de balk geen gram zwaarder is."
+      reality: "Verticale kracht blijft 500 kg/ketting, maar een vlakke ketting trekt enorm zijwaarts → totale trekkracht explodeert.",
+      model: "Vlakkere hijshoek = enorme schuine trek- en knijpkracht terwijl de balk geen gram zwaarder is."
     },
     {
       id: "err-m0-2",
       date: "2026-12-29",
-      source: "Dag 2 / S2",
+      source: "N3 / S2",
       stam: "S2",
       assumption: "S355 is sterker staal, dus lost mogelijk doorbuiging op.",
-      reality: "S235 en S355 hebben dezelfde stijfheid (E ≈ 210 GPa); alleen de vloeigrens verschilt.",
+      reality: "S235 en S355 hebben dezelfde E-modulus (~210 GPa); alleen de vloeigrens verschilt.",
       model: "Sterkte ≠ stijfheid. Doorbuiging los je op met profielhoogte (h³) of kortere overspanning (L³)."
     },
     {
       id: "err-m0-3",
       date: "2026-12-29",
-      source: "Dag 3 / S3",
+      source: "N9 / S3",
       stam: "S3",
       assumption: "Failliet met winst komt door te veel uitgaven.",
       reality: "Bij winst zijn kosten lager dan omzet; het probleem is timing van geldstromen (werkkapitaal).",
-      model: "Winst is papier; faillissement gaat over cash-timing (eerder betalen dan je betaald krijgt)."
+      model: "Winst is papier; faillissement gaat over cash-timing (eerder betalen dan je klant betaalt)."
     },
     {
       id: "err-m0-4",
       date: "2026-12-29",
-      source: "Dag 4 / S4",
+      source: "N5 / S4",
       stam: "S4",
       assumption: "Eenzijdig warmstoken trekt een balk bol.",
       reality: "Koud staal blokkeert uitzetting → hete zone stuikt → bij afkoelen krimpt die zijde korter.",
