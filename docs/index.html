@@ -1,125 +1,57 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LEARN — First-Principles Engineering &amp; Ondernemen</title>
-  <meta name="description" content="Persoonlijke first-principles leeromgeving voor maakindustrie, staalbouw, scheepsbouw, bouwfysica en ondernemerschap. Gebouwd op Popper, Deutsch, Musk en Naval." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2317181c'/><text x='16' y='21' text-anchor='middle' fill='%23f6f4ef' font-family='monospace' font-weight='700' font-size='14'>S1</text></svg>" />
+  <title>DE PRODUCTIEHAL — Vanaf 0 naar Maker, Engineer &amp; Ondernemer</title>
+  <meta name="description" content="Interactieve first-principles opleiding vanaf 0: van de werkvloer tot engineer, productieleider, directeur en ondernemer. Met animaties, grafieken, tabellen en de filosofie van Popper & Deutsch." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23d95d1e'/><text x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='700' font-size='13'>0→1</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Mobile Header -->
-  <header class="mobile-header">
-    <div class="brand-mark">
-      <div class="brand-icon">S1</div>
-      <span class="brand-title">LEARN</span>
-    </div>
-    <div class="tag-row">
-      <span id="mobile-progress-pill" class="stam-chip">0/14</span>
-      <button id="mobile-theme-btn" class="btn btn-sm" type="button" aria-label="Wissel thema">Donker</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="brand-home-btn" type="button" aria-label="Naar startpagina">
+        <span class="brand-mark">0→1</span>
+        <span class="brand-copy">
+          <span class="brand-name">De Productiehal</span>
+          <span class="brand-tag">Vanaf 0 · Popper &amp; Deutsch</span>
+        </span>
+      </button>
+
+      <nav class="topnav" aria-label="Hoofdnavigatie">
+        <button class="nav-pill active" data-view="route" type="button">Route</button>
+        <button class="nav-pill" data-view="stam" type="button">Stam <span class="pill-count">S1–S8</span></button>
+        <button class="nav-pill" data-view="errors" type="button">Foutenlog <span class="pill-count" id="nav-error-count">4</span></button>
+        <button class="nav-pill" data-view="glossary" type="button">Begrippen</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="progress-badge" title="Afgeronde lessen">
+          <span class="progress-dot"></span>
+          <span id="top-progress-text">0 / 10</span>
+        </div>
+        <button class="icon-btn" id="theme-toggle-btn" type="button" aria-label="Wissel licht of donker thema">Donker</button>
+      </div>
     </div>
   </header>
 
-  <div class="app-shell">
-    <!-- Desktop Sidebar -->
-    <aside class="sidebar" aria-label="Hoofdnavigatie">
-      <div class="brand">
-        <div class="brand-mark">
-          <div class="brand-icon">S1</div>
-          <div>
-            <div class="brand-title">LEARN</div>
-          </div>
-        </div>
-        <div class="brand-sub">First-Principles Engineering &amp; Ondernemen</div>
-      </div>
+  <main id="app-root" class="main-shell" role="main" aria-live="polite"></main>
 
-      <nav class="nav-list">
-        <div class="nav-section-label">Leerroute</div>
-        <button class="nav-btn active" data-view="curriculum" id="nav-curriculum" type="button">
-          <span>Cursus (M0–M13)</span>
-          <span class="nav-badge" id="badge-curriculum">0/14</span>
-        </button>
-        <button class="nav-btn" data-view="stam" id="nav-stam" type="button">
-          <span>Universele Stam (S1–S8)</span>
-          <span class="nav-badge" id="badge-stam">0/32</span>
-        </button>
-        <button class="nav-btn" data-view="labs" id="nav-labs" type="button">
-          <span>Fysica &amp; Economie Labs</span>
-          <span class="nav-badge">4</span>
-        </button>
-
-        <div class="nav-section-label">Kennis &amp; Reflectie</div>
-        <button class="nav-btn" data-view="glossary" id="nav-glossary" type="button">
-          <span>Begrippen (0→1)</span>
-          <span class="nav-badge" id="badge-glossary">24</span>
-        </button>
-        <button class="nav-btn" data-view="domains" id="nav-domains" type="button">
-          <span>Domeinen (3)</span>
-          <span class="nav-badge">Tree</span>
-        </button>
-        <button class="nav-btn" data-view="errors" id="nav-errors" type="button">
-          <span>Popper Error Log</span>
-          <span class="nav-badge" id="badge-errors">1</span>
-        </button>
-        <button class="nav-btn" data-view="books" id="nav-books" type="button">
-          <span>Boekenplank</span>
-          <span class="nav-badge" id="badge-books">5</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="sidebar-progress-label">
-          <span>CURSUS VOORTGANG</span>
-          <span id="sidebar-progress-text">0%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="sidebar-progress-bar" style="width: 0%;"></div>
-        </div>
-        <div class="sidebar-actions">
-          <button id="theme-toggle-btn" class="btn btn-sm" style="flex:1;" type="button">Donker</button>
-          <button id="sync-open-btn" class="btn btn-sm" style="flex:1;" type="button">Sync / Backup</button>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main View Area -->
-    <main class="main-content">
-      <div id="app-view" class="view-container" role="region" aria-live="polite"></div>
-    </main>
-  </div>
-
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-nav" aria-label="Mobiele navigatie">
-    <button class="mobile-nav-btn active" data-view="curriculum" type="button">
-      <span class="mobile-nav-code">M0</span>
-      <span>Cursus</span>
-    </button>
-    <button class="mobile-nav-btn" data-view="stam" type="button">
-      <span class="mobile-nav-code">S1</span>
-      <span>Stam</span>
-    </button>
-    <button class="mobile-nav-btn" data-view="labs" type="button">
-      <span class="mobile-nav-code">ΔL</span>
-      <span>Labs</span>
-    </button>
-    <button class="mobile-nav-btn" data-view="errors" type="button">
-      <span class="mobile-nav-code">ERR</span>
-      <span>Fouten</span>
-    </button>
-    <button class="mobile-nav-btn" data-view="books" type="button">
-      <span class="mobile-nav-code">LIB</span>
-      <span>Boeken</span>
-    </button>
+  <nav class="mobile-bottom-nav" aria-label="Mobiele navigatie">
+    <button class="mob-nav-btn active" data-view="route" type="button">Route</button>
+    <button class="mob-nav-btn" data-view="stam" type="button">Stam</button>
+    <button class="mob-nav-btn" data-view="errors" type="button">Fouten</button>
+    <button class="mob-nav-btn" data-view="glossary" type="button">Begrippen</button>
   </nav>
 
-  <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="labs.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

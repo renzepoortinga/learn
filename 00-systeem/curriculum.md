@@ -8,18 +8,27 @@ last_reviewed: 2026-12-28
 next_review: 2026-12-31
 ---
 
-# First-Principles Curriculum (Modules 0–13)
+# First-Principles Curriculum — Vanaf 0 in de Productiehal (Modules 0–13)
 
-Dit is je gestructureerde leerroute door **Maakindustrie & Staalbouw**, **Scheepsbouw** en **Bouwfysica & Bouwkunde**.
+**Startpunt:** Je bent een man van 30, gedropt in een echte staal- en maakproductiehal zonder enige voorkennis van wiskunde, mechanica, statica of dynamica.
+**Einddoel:** Alle fundamentele kennis om dit bedrijf van de grond af tot een succes te maken — met vijf petten die je allemaal leert dragen:
+1. **De Maker (Werkvloer):** Zelf meten, hijsen, zagen, lassen en voelen wat staal en gereedschap doen.
+2. **De Productieleider:** Doorstroming, bottlenecks, planning, omsteltijden en foutkosten in de hal.
+3. **De Engineer:** Wiskunde, statica, dynamica, materialen en warmte — nooit als droge schoolformule, maar als gereedschap om echte halproblemen op te lossen.
+4. **De Directeur:** Cashflow, kostprijs, offertes, contractrisico en kapitaalallocatie.
+5. **De Ondernemer:** Systemen bouwen, schalen, automatiseren (pas als het klopt) en langetermijnwaarde creëren.
 
-> **Harde regel (Popper):** Een module is **niet** afgerond omdat je de tekst hebt gelezen. Je mag pas door naar de volgende module nadat je de **Gate (eindtoets + praktijkcasus)** zonder spieken en met juiste fysieke/economische onderbouwing hebt gehaald. Elke ontkrachte aanname gaat naar [`04-voortgang/error-log.md`](../04-voortgang/error-log.md).
+> **Harde regel (Karl Popper & David Deutsch):**
+> - **Geen voorkennis vereist, wél zelf denken.** We beginnen nooit met enge formules. We beginnen met een écht probleem in de hal (met beeld, animatie en grafiek).
+> - **Probleem → Hypothese (*Conjecture*) → Kritiek (*Criticism*) → Betere verklaring.** Jij geeft eerst je eigen verklaring in gewone mensentaal. Pas als we de fysica echt snappen, vertalen we het naar simpele wiskunde.
+> - **Gate:** Een module is pas afgerond als je het principe zonder hulp kunt uitleggen en toepassen. Elke ontkrachte aanname gaat naar [`04-voortgang/error-log.md`](../04-voortgang/error-log.md).
 
-## Hoe elke module werkt (vast 4-stappen ritme)
+## Hoe elke les werkt (vast 4-stappen ritme)
 
-1. **Conjecture (Hypothese):** Jij beantwoordt eerst de startvraag zonder hulp.
-2. **First-Principles Kern:** We pellen het principe af tot natuurwetten, wiskunde of economie (met aantekening in `01-stam/` of `02-domeinen/`).
-3. **Rommelige Praktijkcasus:** Je past het toe in een realistische simulatie (hal, werf of bouwplaats) en logt het resultaat.
-4. **Gate-check:** Pas bij foutloze toepassing gaat je niveau in [`04-voortgang/mastery-log.md`](../04-voortgang/mastery-log.md) omhoog en openen we de volgende module.
+1. **De Hal-Situatie (Beeld & Animatie):** Je ziet en voelt een concreet probleem op de werkvloer, zonder jargon.
+2. **Conjecture (Jouw gok):** Jij geeft eerst je eigen verklaring of beslissing in gewone taal.
+3. **Criticism & First-Principles Kern:** We testen jouw gok genadeloos tegen natuurwetten, simpele rekenvoorbeelden en harde euro's — gekoppeld aan de Universele Stam (`S1`–`S8`).
+4. **Praktijk & Gate-check:** Je past het toe op een nieuw probleem (als maker, engineer én ondernemer). Pas bij foutloze toepassing gaat je niveau in [`04-voortgang/mastery-log.md`](../04-voortgang/mastery-log.md) omhoog.
 
 ---
 
